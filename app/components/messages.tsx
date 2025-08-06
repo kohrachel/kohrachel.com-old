@@ -2,7 +2,7 @@ type messageType = {
   message: string;
   showInput: boolean;
   noActionRequired?: boolean;
-  commandData?: Map<string, { success: string; hint?: string }>;
+  commandData?: Map<string, { success: string; args?: string; hint?: string }>;
 };
 
 const MESSAGES: messageType[] = [
@@ -40,15 +40,16 @@ const MESSAGES: messageType[] = [
     showInput: true,
     commandData: new Map([
       [
-        "open PRIVATE_URL_DO_NOT_USE_OR_YOU_WILL_BE_FIRED",
+        "open",
         {
           success: "SUPER-SECRET-URL-DO-NOT-CLONE-ME",
+          args: "PRIVATE_URL_DO_NOT_USE_OR_YOU_WILL_BE_FIRED",
           hint: "Filename not found or not specified. Use ls to list all available files.",
         },
       ],
       ["ls", { success: "Files: PRIVATE_URL_DO_NOT_USE_OR_YOU_WILL_BE_FIRED" }],
       [
-        "git clone SUPER-SECRET-URL-DO-NOT-CLONE-ME",
+        "git",
         {
           success: `Cloning into 'SUPER-SECRET-REPO'...
                     remote: Enumerating objects: 123, done.
@@ -57,6 +58,7 @@ const MESSAGES: messageType[] = [
                     remote: Total 123 (delta 50), reused 100 (delta 30), pack-reused 0
                     Receiving objects: 100% (123/123), 10.23 KiB | 10.23 MiB/s, done.
                     Resolving deltas: 100% (50/50), done.`,
+          args: "clone SUPER-SECRET-URL-DO-NOT-CLONE-ME",
           hint: "Unrecognized git command. Options: git [clone] [not-secret-url]",
         },
       ],
