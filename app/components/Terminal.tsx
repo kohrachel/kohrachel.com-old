@@ -17,37 +17,50 @@ export default function Terminal() {
     const commandIterator = commandData?.keys();
     const commandArray = Array.from(commandIterator ?? "");
 
-    const allowedCommands = commandArray
-      .map((commandWithArgs) => getFirstWord(commandWithArgs))
-      .join(", ");
-
-    return allowedCommands;
+    return commandArray;
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const allowedCommands = getAllowedCommands();
-    const commandArray = allowedCommands.split(", ");
-
     if (messageIndex === 0) {
       const isBelieves = input.toUpperCase() === "Y";
       setPath(isBelieves ? "/believes" : "/disbelieves");
       setMessageIndex((prevMessageIndex) => prevMessageIndex + 1);
-    } else if (commandData && commandArray.includes(input)) {
-      if (getFirstWord(input) === "open" && !commandData.has(input)) {
+    }
+
+    /* -- COMMAND LOGIC BELOW -- */
+
+    if (!commandData) return;
+
+    const commandArray = getAllowedCommands();
+    const commandString = commandArray
+      .map((commandWithArgs) => getFirstWord(commandWithArgs))
+      .join(", ");
+
+    const [userCommand, ...userArgs] = input.split(" ");
+
+    console.log({ userCommand });
+    console.log({ userArgs });
+
+    if (commandArray.includes(userCommand)) {
+      // command is valid, need to check args
+
+      if (!commandData.has(input)) {
         setTerminalMessage(
-          `Filename not found or not specified. Use ls to list all available files.`
+          // need to get the correct input string
+          commandData.get(input)?.hint ?? `Should not get here like at all`
         );
       } else {
         const response =
-          commandData.get(input) ?? `You seem lost. How did you get here?`;
+          commandData.get(input)?.success ??
+          `You seem lost. How did you get here?`;
 
         setTerminalMessage(response);
       }
     } else {
       setTerminalMessage(
-        `Unrecognized command: ${input}\nAllowed commands: ${allowedCommands}`
+        `Unrecognized command: ${input}\nAllowed commands: ${commandString}`
       );
     }
 
