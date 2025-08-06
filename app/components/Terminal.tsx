@@ -1,7 +1,7 @@
 "use client";
 import { getFirstWord } from "app/utils";
 import React, { useEffect, useRef, useState } from "react";
-import { MESSAGES } from "./messages";
+import { isValidCommand, MESSAGES } from "./messages";
 
 export default function Terminal() {
   const [path, setPath] = useState("");
@@ -11,10 +11,10 @@ export default function Terminal() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const messageData = MESSAGES[messageIndex];
-  const { commandData } = messageData;
+  const { commandMap } = messageData;
 
   const getAllowedCommands = () => {
-    const commandIterator = commandData?.keys();
+    const commandIterator = commandMap?.keys();
     const commandArray = Array.from(commandIterator ?? "");
 
     return commandArray;
@@ -31,7 +31,7 @@ export default function Terminal() {
 
     /* -- COMMAND LOGIC BELOW -- */
 
-    if (!commandData) return;
+    if (!commandMap) return;
 
     const commandArray = getAllowedCommands();
     const commandString = commandArray
@@ -43,17 +43,31 @@ export default function Terminal() {
     console.log({ userCommand });
     console.log({ userArgs });
 
-    if (commandArray.includes(userCommand)) {
+    if (isValidCommand(userCommand)) {
       // command is valid, need to check args
 
-      if (!commandData.has(input)) {
+      const commandInfo = commandMap.get(userCommand);
+      if (!commandInfo) {
+        // Handle the case where command doesn't exist
+        console.error(`Command ${userCommand} not found`);
+        return;
+      }
+
+      const { args, success } = commandInfo;
+
+      // If this command has no arguments, display its success response to the terminal
+      if (!args) setTerminalMessage(success);
+
+      // otherwise we check if the arguments match
+
+      if (!commandMap.has(input)) {
         setTerminalMessage(
           // need to get the correct input string
-          commandData.get(input)?.hint ?? `Should not get here like at all`
+          commandMap.get(input)?.hint ?? `Should not get here like at all`
         );
       } else {
         const response =
-          commandData.get(input)?.success ??
+          commandMap.get(input)?.success ??
           `You seem lost. How did you get here?`;
 
         setTerminalMessage(response);
