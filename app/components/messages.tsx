@@ -2,8 +2,21 @@ type messageType = {
   message: string;
   showInput: boolean;
   noActionRequired?: boolean;
-  commandData?: Map<string, { success: string; args?: string; hint?: string }>;
+  commandData?: Map<
+    VALID_COMMAND,
+    { success: string; args?: string; hint?: string }
+  >;
 };
+
+const VALID_COMMANDS = ["open", "ls", "git"] as const;
+
+type VALID_COMMAND = (typeof VALID_COMMANDS)[number];
+
+const validCommandSet = new Set(VALID_COMMANDS);
+
+function isValidCommand(cmd: string): cmd is VALID_COMMAND {
+  return validCommandSet.has(cmd as VALID_COMMAND);
+}
 
 const MESSAGES: messageType[] = [
   { message: `Do you believe in second chances? [Y/n]`, showInput: true },
@@ -38,7 +51,10 @@ const MESSAGES: messageType[] = [
   {
     message: `TASK 1: Clone the files.`,
     showInput: true,
-    commandData: new Map([
+    commandData: new Map<
+      VALID_COMMANDS,
+      { success: string; args?: string; hint?: string }
+    >([
       [
         "open",
         {
