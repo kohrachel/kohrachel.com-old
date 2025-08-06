@@ -1,5 +1,5 @@
 "use client";
-import { getFirstWord } from "app/utils";
+import { arraysEqual, getFirstWord } from "app/utils";
 import React, { useEffect, useRef, useState } from "react";
 import { isValidCommand, MESSAGES } from "./messages";
 
@@ -44,43 +44,55 @@ export default function Terminal() {
     console.log({ userCommand });
     console.log({ userArgs });
 
-    if (isValidCommand(userCommand)) {
-      // command is valid, need to check args
-
-      const commandInfo = commandMap.get(userCommand);
-      if (!commandInfo) {
-        // Handle the case where command doesn't exist
-        console.error(`Command ${userCommand} not found`);
-        return;
-      }
-
-      const { args, success } = commandInfo;
-
-      // If this command has no arguments, display its success response to the terminal
-      if (!args) {
-        setTerminalMessage(success);
-        return;
-      }
-
-      // otherwise we check if the arguments match
-
-      if (!commandMap.has(input)) {
-        setTerminalMessage(
-          // need to get the correct input string
-          commandMap.get(input)?.hint ?? `Should not get here like at all`
-        );
-      } else {
-        const response =
-          commandMap.get(input)?.success ??
-          `You seem lost. How did you get here?`;
-
-        setTerminalMessage(response);
-      }
-    } else {
+    // Invalid command, show list of valid commands
+    if (!isValidCommand(userCommand)) {
       setTerminalMessage(
         `Unrecognized command: ${input}\nAllowed commands: ${commandString}`
       );
+      return;
     }
+
+    // Command is valid, need to check args
+    const commandInfo = commandMap.get(userCommand);
+    if (!commandInfo) {
+      // Command doesn't exist. Should not happen
+      console.error(
+        `Command ${userCommand} not found. Should NOT get here. Allowed commands: ${commandString}`
+      );
+      return;
+    }
+
+    const { args, success, hint } = commandInfo;
+
+    console.log({ args });
+    console.log({ hint });
+
+    // If this command has no arguments, it is a correct command
+    if (!args) {
+      setTerminalMessage(success);
+      return;
+    }
+
+    // Otherwise we check if the arguments match
+    if (!hint) {
+      console.error(
+        `Missing hint for command ${userCommand}. You seem to be hopelessly lost, and I am but a mere mortal. How could I hope to guide you?`
+      );
+      return;
+    }
+
+    if (args.length !== userArgs.length) {
+      setTerminalMessage(hint);
+      return;
+    }
+
+    if (!arraysEqual(args, userArgs)) {
+      setTerminalMessage(hint);
+      return;
+    }
+
+    // Otherwise, valid command and valid args, so success
+    setTerminalMessage(success);
   };
 
   useEffect(() => {
