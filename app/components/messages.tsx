@@ -2,7 +2,7 @@ type messageType = {
   message: string;
   showInput: boolean;
   noActionRequired?: boolean;
-  commandData?: Map<
+  commandMap?: Map<
     VALID_COMMAND,
     { success: string; args?: string; hint?: string }
   >;
@@ -14,7 +14,7 @@ type VALID_COMMAND = (typeof VALID_COMMANDS)[number];
 
 const validCommandSet = new Set(VALID_COMMANDS);
 
-function isValidCommand(cmd: string): cmd is VALID_COMMAND {
+export function isValidCommand(cmd: string): cmd is VALID_COMMAND {
   return validCommandSet.has(cmd as VALID_COMMAND);
 }
 
@@ -51,7 +51,7 @@ const MESSAGES: messageType[] = [
   {
     message: `TASK 1: Clone the files.`,
     showInput: true,
-    commandData: new Map<
+    commandMap: new Map<
       VALID_COMMANDS,
       { success: string; args?: string; hint?: string }
     >([
