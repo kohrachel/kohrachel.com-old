@@ -22,6 +22,7 @@ export default function Terminal() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setInput("");
 
     if (messageIndex === 0) {
       const isBelieves = input.toUpperCase() === "Y";
@@ -56,7 +57,10 @@ export default function Terminal() {
       const { args, success } = commandInfo;
 
       // If this command has no arguments, display its success response to the terminal
-      if (!args) setTerminalMessage(success);
+      if (!args) {
+        setTerminalMessage(success);
+        return;
+      }
 
       // otherwise we check if the arguments match
 
@@ -77,8 +81,6 @@ export default function Terminal() {
         `Unrecognized command: ${input}\nAllowed commands: ${commandString}`
       );
     }
-
-    setInput("");
   };
 
   useEffect(() => {
