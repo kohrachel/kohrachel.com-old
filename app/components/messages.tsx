@@ -52,7 +52,7 @@ const MESSAGES: messageType[] = [
     message: `TASK 1: Clone the files.`,
     showInput: true,
     commandMap: new Map<
-      VALID_COMMANDS,
+      VALID_COMMAND,
       { success: string; args?: string; hint?: string }
     >([
       [
