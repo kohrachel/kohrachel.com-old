@@ -9,6 +9,7 @@ const EMAILS = [
     subject: "My First Email",
     body: "Hi!\nThis is the first email I'm sending from this account\nBest,\nAlice",
     sentAt: new Date(),
+    isRead: true,
   },
   {
     from: "carol@gmail.com",
@@ -16,6 +17,7 @@ const EMAILS = [
     subject: "Recurring Team Meeting",
     body: "Hello all,\nReminder email for our team meeting on Monday. See you all at our regular meeting room\nRegards,\nCarol",
     sentAt: new Date(),
+    isRead: false,
   },
   {
     from: "doe@gmail.com",
@@ -23,6 +25,7 @@ const EMAILS = [
     subject: "Some Random Junk Mail",
     body: "Hello,\nWe are a totally legit company and your information is totally not leaked on the internet",
     sentAt: new Date(),
+    isRead: false,
   },
 ];
 
@@ -32,6 +35,7 @@ type EmailType = {
   subject: string;
   body: string;
   sentAt: Date;
+  isRead: boolean;
 };
 
 export default function Email() {
@@ -56,7 +60,7 @@ export default function Email() {
             to={email.to}
             subject={email.subject}
             sentAt={email.sentAt}
-            activeEmail={activeEmailSubject}
+            isRead={email.isRead}
             selectedEmailSubjects={selectedEmailSubjects}
             setActiveEmailSubject={setActiveEmailSubject}
             setSelectedEmailSubjects={setSelectedEmailSubjects}
@@ -73,16 +77,15 @@ export default function Email() {
 }
 
 type EmailSidebarListItemType = Omit<EmailType, "body"> & {
-  activeEmail: string;
   setActiveEmailSubject: Dispatch<SetStateAction<string>>;
   selectedEmailSubjects: string[];
   setSelectedEmailSubjects: Dispatch<SetStateAction<string[]>>;
 };
 
 function EmailSidebarListItem({
+  isRead,
   subject,
   from,
-  activeEmail,
   setActiveEmailSubject,
   selectedEmailSubjects,
   setSelectedEmailSubjects,
@@ -90,14 +93,17 @@ function EmailSidebarListItem({
   const isEmailSelected = !!selectedEmailSubjects.find(
     (curSubject) => curSubject === subject
   );
+  const [isEmailRead, setIsEmailRead] = useState(isRead);
   return (
-    <div className="flex gap-1">
+    <div
+      className={`flex gap-1 ${isEmailRead ? "bg-stone-500" : "bg-stone-100"}`}
+    >
       <input
         type="checkbox"
         checked={isEmailSelected}
         onChange={() => {
           setActiveEmailSubject(subject);
-
+          setIsEmailRead(true);
           setSelectedEmailSubjects((prevSelectedEmailSubjects) =>
             isEmailSelected
               ? prevSelectedEmailSubjects.filter(
@@ -108,10 +114,7 @@ function EmailSidebarListItem({
         }}
         id={subject}
       />
-      <label
-        className="flex flex-col gap-1 w-full bg-yellow-300"
-        htmlFor={subject}
-      >
+      <label className="flex flex-col gap-1 w-full" htmlFor={subject}>
         <p>{from}</p>
         <p>{subject}</p>
       </label>
