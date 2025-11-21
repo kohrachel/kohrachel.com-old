@@ -1,0 +1,6 @@
+{
+  "sender": "alice@gmail.com",
+  "recepient": "bob@gmail.com",
+  "subject": "My First Email",
+  "content": "Hi!\nThis is the first email I'm sending from this account\nBest,\nAlice"
+}
