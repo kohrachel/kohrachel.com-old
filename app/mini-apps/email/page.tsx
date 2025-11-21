@@ -37,6 +37,9 @@ type EmailType = {
 export default function Email() {
   const EMAIL_LIST = EMAILS;
   const [activeEmailSubject, setActiveEmailSubject] = useState("");
+  const [selectedEmailSubjects, setSelectedEmailSubjects] = useState<string[]>(
+    []
+  );
 
   const activeEmail = EMAIL_LIST.find(
     ({ subject }) => subject === activeEmailSubject
@@ -45,7 +48,7 @@ export default function Email() {
   return (
     <div className="flex h-screen">
       {/* Email List */}
-      <div className="w-1/5 flex flex-col gap-3">
+      <div className="w-1/5 flex flex-col gap-3 p-4">
         {EMAIL_LIST.map((email, index) => (
           <EmailSidebarListItem
             key={index}
@@ -54,9 +57,13 @@ export default function Email() {
             subject={email.subject}
             sentAt={email.sentAt}
             activeEmail={activeEmailSubject}
-            setActiveEmail={setActiveEmailSubject}
+            selectedEmailSubjects={selectedEmailSubjects}
+            setActiveEmailSubject={setActiveEmailSubject}
+            setSelectedEmailSubjects={setSelectedEmailSubjects}
           />
         ))}
+
+        <p>Selected emails: {selectedEmailSubjects}</p>
       </div>
 
       {/* Active email */}
@@ -67,21 +74,38 @@ export default function Email() {
 
 type EmailSidebarListItemType = Omit<EmailType, "body"> & {
   activeEmail: string;
-  setActiveEmail: Dispatch<SetStateAction<string>>;
+  setActiveEmailSubject: Dispatch<SetStateAction<string>>;
+  selectedEmailSubjects: string[];
+  setSelectedEmailSubjects: Dispatch<SetStateAction<string[]>>;
 };
 
 function EmailSidebarListItem({
   subject,
   from,
   activeEmail,
-  setActiveEmail,
+  setActiveEmailSubject,
+  selectedEmailSubjects,
+  setSelectedEmailSubjects,
 }: EmailSidebarListItemType) {
+  const isEmailSelected = !!selectedEmailSubjects.find(
+    (curSubject) => curSubject === subject
+  );
   return (
     <div className="flex gap-1">
       <input
         type="checkbox"
-        checked={activeEmail === subject}
-        onChange={() => setActiveEmail(subject)}
+        checked={isEmailSelected}
+        onChange={() => {
+          setActiveEmailSubject(subject);
+
+          setSelectedEmailSubjects((prevSelectedEmailSubjects) =>
+            isEmailSelected
+              ? prevSelectedEmailSubjects.filter(
+                  (curSubject) => curSubject !== subject
+                )
+              : [...prevSelectedEmailSubjects, subject]
+          );
+        }}
         id={subject}
       />
       <label
