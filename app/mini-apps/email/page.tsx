@@ -1,8 +1,8 @@
 "use client";
 
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
-const EMAILS = [
+const EMAILS: EmailType[] = [
   {
     from: "alice@gmail.com",
     to: "bob@gmail.com",
@@ -39,21 +39,49 @@ type EmailType = {
 };
 
 export default function Email() {
-  const EMAIL_LIST = EMAILS;
+  const [emailList, setEmailList] = useState(EMAILS);
   const [activeEmailSubject, setActiveEmailSubject] = useState("");
   const [selectedEmailSubjects, setSelectedEmailSubjects] = useState<string[]>(
     []
   );
 
-  const activeEmail = EMAIL_LIST.find(
+  const activeEmail = emailList.find(
     ({ subject }) => subject === activeEmailSubject
   );
+
+  const markUnread = () => {
+    // iterate over the selectedEmailSubjects array
+    // for each selectedEmail in the array
+    // update the corresponding email in EMAIL_LIST -- how?
+    // find the corresponding email -> can you search a JSON object by a field?
+    selectedEmailSubjects.forEach((selectedEmailSubject) => {
+      const curEmail = emailList.find(
+        ({ subject }) => subject === selectedEmailSubject
+      );
+
+      if (!curEmail) return;
+
+      const updatedEmail = {
+        ...curEmail,
+        isRead: !curEmail.isRead,
+      };
+
+      setEmailList((prevEmailList) => [
+        ...prevEmailList.filter(
+          ({ subject }) => subject !== selectedEmailSubject
+        ),
+        updatedEmail,
+      ]);
+    });
+  };
+
+  useEffect(() => console.log(emailList), [emailList]);
 
   return (
     <div className="flex h-screen">
       {/* Email List */}
       <div className="w-1/5 flex flex-col gap-3 p-4">
-        {EMAIL_LIST.map((email, index) => (
+        {emailList.map((email, index) => (
           <EmailSidebarListItem
             key={index}
             from={email.from}
@@ -68,10 +96,11 @@ export default function Email() {
         ))}
 
         <p>Selected emails: {selectedEmailSubjects}</p>
+        <button onClick={markUnread}>Mark Unread</button>
       </div>
 
       {/* Active email */}
-      <ActiveEmail email={activeEmail || EMAIL_LIST[0]} />
+      <ActiveEmail email={activeEmail || emailList[0]} />
     </div>
   );
 }
