@@ -1,7 +1,7 @@
 "use client";
 import { useWindowSize } from "hooks/useWindowSize";
 import Link from "next/link";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { WidthType } from "types/globals";
 
 export default function Home() {
@@ -18,6 +18,38 @@ export default function Home() {
     if (width >= 640) return "sm";
     return "xs";
   }, [width]);
+
+  const [timeSpentCoding, setTimeSpentCoding] = useState<{
+    days: number;
+    remainingHours: number;
+    remainingMinutes: number;
+    remainingSeconds: number;
+  }>({ days: 0, remainingHours: 0, remainingMinutes: 0, remainingSeconds: 0 });
+
+  useEffect(() => {
+    const startDate = new Date("2024-07-24").getTime();
+
+    const updateTime = () => {
+      setTimeSpentCoding({
+        days: Math.floor((Date.now() - startDate) / (1000 * 60 * 60 * 24)),
+        remainingHours: Math.floor(
+          ((Date.now() - startDate) / (1000 * 60 * 60)) % 24
+        ),
+        remainingMinutes: Math.floor(
+          ((Date.now() - startDate) / (1000 * 60)) % 60
+        ),
+        remainingSeconds: Math.floor(((Date.now() - startDate) / 1000) % 60),
+      });
+    };
+
+    // Update immediately
+    updateTime();
+
+    // Update every second
+    const interval = setInterval(updateTime, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="h-max w-full flex flex-col">
@@ -75,6 +107,44 @@ export default function Home() {
             </div>
           </div>
         )}
+      </div>
+
+      {/* Second panel */}
+      <div className="h-screen flex">
+        <div className="w-1/5 flex flex-col justify-center">
+          {/* Component highlight element */}
+          <div className="p-2 rounded-md border-2 border-purple-300">
+            <p className="text-sm font-mono text-purple-500">{"<Clock />"}</p>
+            <div className="p-1 rounded-xl border border-solid border-stone-900 bg-purple-100">
+              <p className="text-md py-1 px-2">Time spent coding:</p>
+
+              <div className="grid grid-cols-4 grid-rows-2 rounded-xl border border-purple-200 p-4 bg-white justify-items-center items-center gap-1">
+                <span className="text-xs">DAYS</span>
+                <span className="text-xs">HOURS</span>
+                <span className="text-xs">MINUTES</span>
+                <span className="text-xs">SECONDS</span>
+                <span className="text-stone-900 font-bold">
+                  {timeSpentCoding.days}
+                </span>
+                <span className="text-stone-900 font-bold">
+                  {timeSpentCoding.remainingHours}
+                </span>
+                <span className="text-stone-900 font-bold">
+                  {timeSpentCoding.remainingMinutes}
+                </span>
+                <span className="text-stone-900 font-bold">
+                  {timeSpentCoding.remainingSeconds}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="w-4/5 flex flex-col items-center justify-center bg-blue-500">
+          <p className="text-stone-900 text-8xl font-serif font-semibold italic">
+            I&apos;m a junior at Vanderbilt University in Nashville, TN.
+            (that&apos;s music city!)
+          </p>
+        </div>
       </div>
     </div>
   );
