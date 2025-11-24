@@ -1,11 +1,23 @@
 "use client";
 import { useWindowSize } from "hooks/useWindowSize";
 import Link from "next/link";
-import React from "react";
+import React, { useMemo } from "react";
+import { WidthType } from "types/globals";
 
 export default function Home() {
   const { width } = useWindowSize();
-  const xl = width ? width >= 1280 : true;
+  const widthClass = useMemo((): WidthType => {
+    if (width === null) return "xl";
+
+    // using tailwind breakpoints
+    // docs: https://tailwindcss.com/docs/responsive-design
+    // if (width >= 1536) return "2xl";
+    if (width >= 1280) return "xl";
+    if (width >= 1024) return "lg";
+    if (width >= 768) return "md";
+    if (width >= 640) return "sm";
+    return "xs";
+  }, [width]);
 
   return (
     <div className="h-max w-full flex flex-col">
@@ -13,7 +25,7 @@ export default function Home() {
       <div className="h-screen flex">
         {/* L: About me */}
         <div className="flex flex-col items-center justify-center w-full xl:pl-24 xl:pr-6">
-          {!xl && (
+          {widthClass !== "xl" && (
             <div className="w-60 px-5 pb-6">
               <div className="rounded-[3rem]">
                 <div className="overflow-hidden relative rounded-[3rem] outline-[6px] outline-purple-100 outline-dotted outline-offset-8 hover:outline-purple-300 hover:outline-8 transition-all duration-500">
@@ -37,9 +49,10 @@ export default function Home() {
 
           {/* Pinned Projects */}
           <p className="text-stone-900 text-xl font-serif font-semibold italic xl:mt-10 mb-3">
+            {/* TODO: add github activity-like graph here */}
             {/* painting the town green (the town is my github activity) */}
           </p>
-          <Projects xl={xl} />
+          <Projects xl={widthClass === "xl"} />
 
           {/* Socials */}
           <p className="text-stone-900 text-xl font-serif font-semibold italic mt-4 mb-1">
@@ -49,7 +62,7 @@ export default function Home() {
         </div>
 
         {/* R: Image */}
-        {xl && (
+        {widthClass === "xl" && (
           <div className="w-2/3 flex flex-col items-start justify-center w-max-content px-5">
             <div className="rounded-3xl">
               <div className="overflow-hidden relative rounded-3xl outline-[6px] outline-purple-100 outline-dotted outline-offset-8 hover:outline-purple-300 hover:outline-offset-[16px] hover:outline-8 transition-all duration-500">
