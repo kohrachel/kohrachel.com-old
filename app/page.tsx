@@ -23,6 +23,8 @@ export default function Home() {
     return "xs";
   }, [width]);
 
+  const years = [2022, 2023, 2024, 2025];
+
   return (
     <div className="h-max w-full flex flex-col">
       {/* First panel */}
@@ -108,7 +110,7 @@ export default function Home() {
           </p>
         </div>
         <div className="w-full h-full px-24">
-          <div className="w-full h-full bg-primary rounded-t-[3rem] flex items-center justify-center">
+          <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-center">
             <div className="w-1/2 p-5 rounded-xl bg-accent">
               <img
                 src="/assets/world-map.png"
@@ -123,6 +125,35 @@ export default function Home() {
                 <p className="text-secondary text-xs font-mono max-h-fit">
                   (source: mapchart.net)
                 </p>
+              </div>
+            </div>
+            <div className="w-1/2 p-5 rounded-xl bg-accent">
+              <div className="w-full">
+                <div className="relative flex items-center justify-between pb-8">
+                  {/* Timeline line */}
+                  <hr className="absolute top-4 left-0 right-0 h-0.5 bg-secondary" />
+
+                  {/* Year markers - always visible */}
+                  {years.map((year) => (
+                    <div
+                      key={year}
+                      className="relative flex flex-col items-center"
+                    >
+                      {/* Year label */}
+                      <span className="absolute top-6 text-primary text-sm font-mono whitespace-nowrap">
+                        {year}
+                      </span>
+                    </div>
+                  ))}
+
+                  {/* Animated moving dot */}
+                  <div
+                    className="absolute top-0 left-0 w-3 h-3 rounded-full bg-primary border-2 border-secondary z-20"
+                    style={{
+                      animation: "moveTimeline 10s linear infinite",
+                    }}
+                  ></div>
+                </div>
               </div>
             </div>
           </div>

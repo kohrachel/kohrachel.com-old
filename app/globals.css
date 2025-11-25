@@ -47,3 +47,14 @@ body {
   background: var(--background);
   font-family: Montserrat, Helvetica, sans-serif;
 }
+
+@keyframes moveTimeline {
+  0% {
+    left: 0;
+    transform: translateX(-50%);
+  }
+  100% {
+    left: 100%;
+    transform: translateX(-50%);
+  }
+}
