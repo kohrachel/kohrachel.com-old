@@ -126,59 +126,63 @@ export default function Home() {
                   // End: Nashville, TN
                   const [endX, endY] = [0.26, 0.45];
 
-                  // Calculate angle for plane rotation (in degrees)
-                  const angleRad = Math.atan2(endY - startY, endX - startX);
-                  const angleDeg = (angleRad * 180) / Math.PI + 180;
+                  // World map is 16:9 aspect ratio, so use viewBox that matches
+                  const viewBoxWidth = 160;
+                  const viewBoxHeight = 90;
 
-                  // Calculate distance for animation
-                  const deltaX = (endX - startX) * 100;
-                  const deltaY = (endY - startY) * 100;
+                  // Create path for animation using viewBox coordinates
+                  const path = `M ${startX * viewBoxWidth} ${
+                    startY * viewBoxHeight
+                  } L ${endX * viewBoxWidth} ${endY * viewBoxHeight}`;
+
+                  const planeDimensionMultiplier = 2;
 
                   return (
-                    <>
-                      <svg
-                        className="absolute top-0 left-0 w-full h-full pointer-events-none"
-                        style={{ zIndex: 10 }}
-                      >
-                        <line
-                          x1={`${startX * 100}%`}
-                          y1={`${startY * 100}%`}
-                          x2={`${endX * 100}%`}
-                          y2={`${endY * 100}%`}
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeDasharray="5,5"
-                          strokeLinecap="round"
-                          className="text-[#AE7D53]"
-                        />
-                      </svg>
-                      {/* Animated plane */}
-                      <img
-                        src="/assets/plane.png"
-                        alt="plane"
-                        className="absolute w-16 h-16 pointer-events-none"
-                        style={
-                          {
-                            zIndex: 20,
-                            left: `${startX * 100}%`,
-                            top: `${startY * 100}%`,
-                            transform: `translate(-50%, -50%) rotate(${angleDeg}deg)`,
-                            animation: "movePlane 10s linear infinite",
-                            "--start-x": `${startX * 100}%`,
-                            "--start-y": `${startY * 100}%`,
-                            "--delta-x": `${deltaX}%`,
-                            "--delta-y": `${deltaY}%`,
-                            "--rotation": `${angleDeg}deg`,
-                          } as React.CSSProperties & {
-                            "--start-x": string;
-                            "--start-y": string;
-                            "--delta-x": string;
-                            "--delta-y": string;
-                            "--rotation": string;
-                          }
-                        }
+                    <svg
+                      className="absolute top-0 left-0 w-full h-full pointer-events-none"
+                      style={{ zIndex: 10 }}
+                      viewBox={`0 0 ${viewBoxWidth} ${viewBoxHeight}`}
+                      preserveAspectRatio="none"
+                    >
+                      {/* Dashed line */}
+                      <line
+                        x1={startX * viewBoxWidth}
+                        y1={startY * viewBoxHeight}
+                        x2={endX * viewBoxWidth}
+                        y2={endY * viewBoxHeight}
+                        stroke="currentColor"
+                        strokeWidth="0.3"
+                        strokeDasharray="0.8,0.8"
+                        strokeLinecap="round"
+                        className="text-[#AE7D53]"
                       />
-                    </>
+                      {/* Path for plane animation */}
+                      <path
+                        id="plane-path"
+                        d={path}
+                        fill="none"
+                        stroke="none"
+                      />
+                      {/* Animated plane */}
+                      <g>
+                        <image
+                          href="/assets/plane.png"
+                          x={`-${planeDimensionMultiplier * 7.68}`}
+                          y={`-${planeDimensionMultiplier * 5.12}`}
+                          width={`${planeDimensionMultiplier * 15.36}`}
+                          preserveAspectRatio="xMidYMid meet"
+                          transform="rotate(180)"
+                        >
+                          <animateMotion
+                            dur="10s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                          >
+                            <mpath href="#plane-path" />
+                          </animateMotion>
+                        </image>
+                      </g>
+                    </svg>
                   );
                 })()}
               </div>
