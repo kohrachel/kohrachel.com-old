@@ -22,14 +22,16 @@ export default function HighlightBox({
   code,
 }: HighlightBoxProps) {
   return (
-    <div className="p-2 rounded-md border-2 border-dashed border-purple-300">
+    <div className="group">
       {title && (
-        <p className="text-sm font-mono py-1 text-purple-500">
+        <p className="text-sm font-mono py-1 text-purple-500 group-hover:text-purple-800 transition-colors duration-500">
           {`<${title} />`}
         </p>
       )}
-      {children}
-      {code && <CodeSnippet code={code} />}
+      <div className="p-2 rounded-md border-2 border-dashed border-tertiary hover:border-accent transition-all duration-500">
+        {children}
+        {code && <CodeSnippet code={code} />}
+      </div>
     </div>
   );
 }
@@ -41,7 +43,7 @@ const CodeSnippet = ({ code }: { code: string }) => {
 
   return (
     <>
-      <hr className="border-secondary my-4" />
+      <hr className="border-tertiary my-4" />
       <SandpackProvider
         theme={theme === "dark" ? JoshComeauDark : JoshComeauLight}
         files={{
