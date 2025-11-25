@@ -112,11 +112,38 @@ export default function Home() {
         <div className="w-full h-full px-24">
           <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-center">
             <div className="w-1/2 p-5 rounded-xl bg-accent">
-              <img
-                src="/assets/world-map.png"
-                alt="world map"
-                className="object-contain rounded-lg border border-secondary"
-              />
+              <div className="relative">
+                <img
+                  src="/assets/world-map.png"
+                  alt="world map"
+                  className="object-contain rounded-lg border border-secondary w-full"
+                />
+                {/* Line overlay using relative coordinates (0-1 range) */}
+                {/* Coordinates: (0,0) = top-left, (1,1) = bottom-right */}
+                {(() => {
+                  // Start: Malaysia
+                  const [startX, startY] = [0.84, 0.625];
+                  // End: Nashville, TN
+                  const [endX, endY] = [0.26, 0.45];
+
+                  return (
+                    <svg
+                      className="absolute top-0 left-0 w-full h-full pointer-events-none"
+                      style={{ zIndex: 10 }}
+                    >
+                      <line
+                        x1={`${startX * 100}%`}
+                        y1={`${startY * 100}%`}
+                        x2={`${endX * 100}%`}
+                        y2={`${endY * 100}%`}
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="text-secondary"
+                      />
+                    </svg>
+                  );
+                })()}
+              </div>
 
               <div className="flex justify-between items-end text-end">
                 <p className="text-primary text-xl font-mono max-h-fit">
