@@ -58,3 +58,16 @@ body {
     transform: translateX(-50%);
   }
 }
+
+@keyframes movePlane {
+  0% {
+    left: var(--start-x);
+    top: var(--start-y);
+    transform: translate(-50%, -50%) rotate(var(--rotation));
+  }
+  100% {
+    left: calc(var(--start-x) + var(--delta-x));
+    top: calc(var(--start-y) + var(--delta-y));
+    transform: translate(-50%, -50%) rotate(var(--rotation));
+  }
+}
