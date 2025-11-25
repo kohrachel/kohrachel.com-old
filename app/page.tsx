@@ -1,5 +1,9 @@
 "use client";
 import {
+  AnchorIcon,
+  CityIcon,
+  CodeIcon,
+  DesktopIcon,
   FastForwardIcon,
   PauseIcon,
   PlayIcon,
@@ -9,7 +13,6 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import { useWindowSize } from "hooks/useWindowSize";
-// import { FastForward, LucideProps, Pause, Rewind } from "lucide-react";
 import Link from "next/link";
 import React, { Dispatch, SetStateAction, useMemo, useState } from "react";
 import { WidthType } from "types/globals";
@@ -18,7 +21,19 @@ import HighlightBox from "./components/HighlightBox";
 import TimeSinceEvent from "./components/TimeSinceEvent";
 
 const transitionConfig = `transition-all duration-500`;
-const YEARS = [2022, 2023, 2024, 2025];
+
+type YearT = {
+  year: number;
+  icon: Icon;
+  description: string;
+};
+
+const YEARS: YearT[] = [
+  { year: 2022, icon: CityIcon, description: "Big city" },
+  { year: 2023, icon: AnchorIcon, description: "Anchor down!" },
+  { year: 2024, icon: CodeIcon, description: "console.log('Hello World')" },
+  { year: 2025, icon: DesktopIcon, description: "Created this blog :)" },
+];
 
 export default function Home() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -36,7 +51,9 @@ export default function Home() {
     return "xs";
   }, [width]);
 
-  const [activeYear, setActiveYear] = useState<number>(YEARS[0]);
+  const [activeYear, setActiveYear] = useState<number>(YEARS[0].year);
+
+  const YearIcon = YEARS.find(({ year }) => year === activeYear)?.icon;
 
   return (
     <div className="h-max w-full flex flex-col">
@@ -228,10 +245,17 @@ export default function Home() {
           <div className="w-full h-full bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center pt-2 justify-start shadow-md shadow-tertiary">
             <div className="w-3/5 p-5 rounded-xl bg-accent flex flex-col gap-2">
               <div className="w-full h-full font-mono bg-violet-800 rounded-sm text-white p-2 flex justify-between">
-                <p className="w-16 bg-red-200">{activeYear}</p>
-                <p className="w-full bg-blue-200">playing</p>
-                <p className="bg-green-200">
-                  {YEARS.indexOf(activeYear) + 1}/{YEARS.length}
+                <p className="w-full flex items-center gap-2">
+                  <span className="w-12">{activeYear}</span>
+                  {YearIcon && <YearIcon size={24} color="#fff" />}
+                  <span className="w-full">
+                    {YEARS.find(({ year }) => year === activeYear)?.description}
+                  </span>
+                </p>
+
+                <p>
+                  {YEARS.findIndex(({ year }) => year === activeYear) + 1}/
+                  {YEARS.length}
                 </p>
               </div>
               <div className="flex items-center gap-2 justify-between">
@@ -302,7 +326,9 @@ function PlaybackControls({
         IconComponent: RewindIcon,
         onClick: () =>
           setActiveYear((prevYear) =>
-            prevYear === YEARS[0] ? YEARS[YEARS.length - 1] : prevYear - 1
+            prevYear === YEARS[0].year
+              ? YEARS[YEARS.length - 1].year
+              : prevYear - 1
           ),
       },
       {
@@ -313,7 +339,9 @@ function PlaybackControls({
         IconComponent: FastForwardIcon,
         onClick: () =>
           setActiveYear((prevYear) =>
-            prevYear === YEARS[YEARS.length - 1] ? YEARS[0] : prevYear + 1
+            prevYear === YEARS[YEARS.length - 1].year
+              ? YEARS[0].year
+              : prevYear + 1
           ),
       },
     ];
