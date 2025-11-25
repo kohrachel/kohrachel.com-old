@@ -141,12 +141,12 @@ export default function Home() {
         </div>
         <div className="w-full h-full px-24">
           <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-end pb-2 shadow-md shadow-tertiary">
-            <div className="w-3/5 p-5 rounded-xl bg-violet-400">
+            <div className="w-3/5 px-7 pt-14 rounded-xl bg-violet-500">
               <div className="relative">
                 <img
                   src="/assets/world-map-2.png"
                   alt="world map"
-                  className="object-contain rounded-lg border border-secondary w-full"
+                  className="object-contain rounded-sm border border-secondary w-full"
                 />
                 {/* Line overlay using relative coordinates (0-1 range) */}
                 {/* Coordinates: (0,0) = top-left, (1,1) = bottom-right */}
@@ -226,13 +226,9 @@ export default function Home() {
                 })()}
               </div>
 
-              <div className="flex justify-between items-end text-end">
-                <p className="text-primary text-xl font-mono max-h-fit">
-                  MYS -&gt; USA
-                </p>
-                <p className="text-secondary text-xs font-mono max-h-fit">
-                  (🗺️: mapchart.net)
-                </p>
+              <div className="flex justify-between items-end text-end font-mono py-6">
+                <p className="text-primary text-2xl">MYS -&gt; USA</p>
+                <p className="text-secondary text-xs">(🗺️: mapchart.net)</p>
               </div>
             </div>
           </div>
@@ -243,7 +239,7 @@ export default function Home() {
       <div className="h-screen w-full flex flex-col bg-secondary">
         <div className="w-full h-1/2 px-24">
           <div className="w-full h-full bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center pt-2 justify-start shadow-md shadow-tertiary">
-            <div className="w-3/5 p-5 rounded-xl bg-accent flex flex-col gap-2">
+            <div className="w-3/5 p-5 rounded-xl bg-accent flex flex-col gap-3">
               <div className="w-full h-full font-mono bg-violet-800 rounded-sm text-white p-2 flex justify-between">
                 <p className="w-full flex items-center gap-2">
                   <span className="w-12">{activeYear}</span>
@@ -258,7 +254,7 @@ export default function Home() {
                   {YEARS.length}
                 </p>
               </div>
-              <div className="flex items-center gap-2 justify-between">
+              <div className="flex items-center gap-2 justify-between py-2">
                 <PlaybackControls
                   iconDimensions={24}
                   fillColor="#fff"
