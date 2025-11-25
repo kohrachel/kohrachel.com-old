@@ -52,7 +52,7 @@ const CodeSnippet = ({ code }: { code: string }) => {
         }}
         template="vanilla"
       >
-        <div className="w-full h-full rounded-xl overflow-hidden border border-secondary">
+        <div className="w-full h-full rounded-2xl overflow-hidden border border-secondary">
           <span
             className={`text-sm text-purple-500 bg-purple-100 p-2 flex items-center gap-2 cursor-pointer ${transitionConfig} ${
               showCode ? "rounded-t-xl border-b border-secondary" : "rounded-xl"
