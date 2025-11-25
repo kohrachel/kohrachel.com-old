@@ -273,6 +273,13 @@ export default function Home() {
           </p>
         </div>
       </div>
+
+      {/* Last panel */}
+      <div className="h-screen w-full flex flex-col bg-secondary items-center justify-center">
+        <p className="text-stone-900 text-9xl font-serif font-semibold italic pt-10 text-center">
+          Thanks for visiting!
+        </p>
+      </div>
     </div>
   );
 }
