@@ -154,7 +154,7 @@ export default function Home() {
                         strokeWidth="0.3"
                         strokeDasharray="0.8,0.8"
                         strokeLinecap="round"
-                        className="text-[#AE7D53]"
+                        className="text-[#daad85]"
                       />
                       {/* Path for plane animation */}
                       <path
