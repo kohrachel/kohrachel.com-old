@@ -86,17 +86,46 @@ export default function Home() {
       </div>
 
       {/* Second panel */}
-      <div className="h-screen flex">
-        <div className="w-1/3 flex flex-col justify-center p-6">
+      <div className="h-screen flex bg-secondary">
+        <div className="w-1/3 flex flex-col p-6">
           <HighlightBox title="TimeSinceEvent" code={TimeSinceEventCode}>
             <TimeSinceEvent initialEventDate={new Date("2024-07-24")} />
           </HighlightBox>
         </div>
-        <div className="w-2/3 flex flex-col items-center justify-center bg-blue-500">
+        <div className="w-2/3 flex flex-col items-center justify-center p-10 rounded-l-[3rem] bg-white my-3">
           <p className="text-stone-900 text-8xl font-serif font-semibold italic">
             I&apos;m a junior at Vanderbilt University in Nashville, TN.
-            (that&apos;s music city!)
           </p>
+          <p className="text-stone-900 text-xl">(that&apos;s music city!)</p>
+        </div>
+      </div>
+
+      {/* Third panel */}
+      <div className="h-screen w-full flex flex-col bg-secondary">
+        <div className="w-full h-1/3 p-6 flex items-center justify-center">
+          <p className="text-stone-900 text-8xl font-serif font-semibold italic text-center">
+            We&apos;ve come a long way...
+          </p>
+        </div>
+        <div className="w-full h-full px-24">
+          <div className="w-full h-full bg-primary rounded-t-[3rem] flex items-center justify-center">
+            <div className="w-1/2 p-5 rounded-xl bg-accent">
+              <img
+                src="/assets/world-map.png"
+                alt="world map"
+                className="object-contain rounded-lg border border-secondary"
+              />
+
+              <div className="flex justify-between items-end text-end">
+                <p className="text-primary text-xl font-mono max-h-fit">
+                  MYS -&gt; USA
+                </p>
+                <p className="text-secondary text-xs font-mono max-h-fit">
+                  (source: mapchart.net)
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
