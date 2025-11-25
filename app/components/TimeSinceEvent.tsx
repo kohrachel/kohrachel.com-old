@@ -34,7 +34,7 @@ export default function TimeSinceEvent({
     const interval = setInterval(updateTime, updateInterval);
 
     return () => clearInterval(interval);
-  }, [initialEventDate]);
+  }, [initialEventDate, updateInterval]);
 
   return (
     <div className="p-1 rounded-xl border border-solid border-purple-200 bg-purple-100 shadow-md shadow-purple-300/50">
