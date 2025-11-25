@@ -2,6 +2,8 @@ import {
   SandpackCodeEditor,
   SandpackProvider,
 } from "@codesandbox/sandpack-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { useState } from "react";
 import { JoshTheme } from "../internal/code/sandbox-theme";
 
 type HighlightBoxProps = {
@@ -29,6 +31,8 @@ export default function HighlightBox({
 }
 
 const CodeSnippet = ({ code }: { code: string }) => {
+  const [showCode, setShowCode] = useState(false);
+
   return (
     <>
       <hr className="border-purple-300 my-4" />
@@ -43,10 +47,18 @@ const CodeSnippet = ({ code }: { code: string }) => {
         template="vanilla"
       >
         <div className="w-full h-full rounded-xl overflow-hidden">
-          <p className="text-sm text-purple-500 bg-purple-100 p-2 rounded-t-xl">
-            Show code
-          </p>
-          <SandpackCodeEditor wrapContent={true} />
+          <span
+            className="text-sm text-purple-500 bg-purple-50 border border-purple-200 p-2 rounded-t-xl flex items-center gap-2 cursor-pointer"
+            onClick={() => setShowCode(!showCode)}
+          >
+            {showCode ? (
+              <ChevronDown className="w-4 h-4" />
+            ) : (
+              <ChevronRight className="w-4 h-4" />
+            )}
+            {showCode ? "Hide code" : "Show code"}
+          </span>
+          {showCode && <SandpackCodeEditor wrapContent={true} />}
         </div>
       </SandpackProvider>
     </>
