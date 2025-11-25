@@ -3,7 +3,7 @@ import {
   SandpackCodeEditor,
   SandpackProvider,
 } from "@codesandbox/sandpack-react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import {
   JoshComeauDark,
@@ -62,14 +62,14 @@ const CodeSnippet = ({ code }: { code: string }) => {
             onClick={() => setShowCode(!showCode)}
           >
             <span
-              className={`${transitionConfig} ${
+              className={`pl-1 ${transitionConfig} ${
                 showCode ? "rotate-0" : "rotate-0"
               }`}
             >
               {showCode ? (
-                <ChevronDown className="w-4 h-4" />
+                <CaretDownIcon size={12} />
               ) : (
-                <ChevronRight className="w-4 h-4" />
+                <CaretRightIcon size={12} />
               )}
             </span>
             {showCode ? "Hide code" : "Show code"}

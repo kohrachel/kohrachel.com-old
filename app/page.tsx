@@ -1,14 +1,27 @@
 "use client";
+import {
+  FastForwardIcon,
+  PauseIcon,
+  PlayIcon,
+  RewindIcon,
+  SpeakerSimpleHighIcon,
+  SpeakerSimpleLowIcon,
+  type Icon,
+} from "@phosphor-icons/react";
 import { useWindowSize } from "hooks/useWindowSize";
+// import { FastForward, LucideProps, Pause, Rewind } from "lucide-react";
 import Link from "next/link";
-import React, { useMemo } from "react";
+import React, { Dispatch, SetStateAction, useMemo, useState } from "react";
 import { WidthType } from "types/globals";
 import { TimeSinceEventCode } from "./CodeSnippets";
 import HighlightBox from "./components/HighlightBox";
 import TimeSinceEvent from "./components/TimeSinceEvent";
 
 const transitionConfig = `transition-all duration-500`;
+const YEARS = [2022, 2023, 2024, 2025];
+
 export default function Home() {
+  const [isPlaying, setIsPlaying] = useState(false);
   const { width } = useWindowSize();
   const widthClass = useMemo((): WidthType => {
     if (width === null) return "xl";
@@ -23,7 +36,7 @@ export default function Home() {
     return "xs";
   }, [width]);
 
-  const years = [2022, 2023, 2024, 2025];
+  const [activeYear, setActiveYear] = useState<number>(YEARS[0]);
 
   return (
     <div className="h-max w-full flex flex-col">
@@ -110,7 +123,7 @@ export default function Home() {
           </p>
         </div>
         <div className="w-full h-full px-24">
-          <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary">
+          <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-end pb-2 shadow-md shadow-tertiary">
             <div className="w-3/5 p-5 rounded-xl bg-violet-400">
               <div className="relative">
                 <img
@@ -205,35 +218,6 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="w-1/2 p-5 rounded-xl bg-accent">
-              <div className="w-full">
-                <div className="relative flex items-center justify-between pb-8">
-                  {/* Timeline line */}
-                  <hr className="absolute top-4 left-0 right-0 h-0.5 bg-secondary" />
-
-                  {/* Year markers - always visible */}
-                  {years.map((year) => (
-                    <div
-                      key={year}
-                      className="relative flex flex-col items-center"
-                    >
-                      {/* Year label */}
-                      <span className="absolute top-6 text-primary text-sm font-mono whitespace-nowrap">
-                        {year}
-                      </span>
-                    </div>
-                  ))}
-
-                  {/* Animated moving dot */}
-                  <div
-                    className="absolute top-0 left-0 w-3 h-3 rounded-full bg-primary border-2 border-secondary z-20"
-                    style={{
-                      animation: "moveTimeline 10s linear infinite",
-                    }}
-                  ></div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -241,7 +225,27 @@ export default function Home() {
       {/* Fourth panel */}
       <div className="h-screen w-full flex flex-col bg-secondary">
         <div className="w-full h-1/2 px-24">
-          <div className="w-full h-full bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary"></div>
+          <div className="w-full h-full bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center pt-2 justify-start shadow-md shadow-tertiary">
+            <div className="w-3/5 p-5 rounded-xl bg-accent flex flex-col gap-2">
+              <div className="w-full h-full font-mono bg-violet-800 rounded-sm text-white p-2 flex justify-between">
+                <p className="w-16 bg-red-200">{activeYear}</p>
+                <p className="w-full bg-blue-200">playing</p>
+                <p className="bg-green-200">
+                  {YEARS.indexOf(activeYear) + 1}/{YEARS.length}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 justify-between">
+                <PlaybackControls
+                  iconDimensions={24}
+                  fillColor="#fff"
+                  isPlaying={isPlaying}
+                  setIsPlaying={setIsPlaying}
+                  setActiveYear={setActiveYear}
+                />
+                <VolumeControls iconDimensions={24} fillColor="#5b21b6" />
+              </div>
+            </div>
+          </div>
         </div>
         <div className="w-full h-full flex items-start justify-center">
           <p className="text-stone-900 text-6xl font-serif font-semibold italic pt-10">
@@ -253,6 +257,96 @@ export default function Home() {
   );
 }
 
+type IconRowProps = {
+  iconsConfig: {
+    IconComponent: Icon;
+    onClick?: () => void;
+  }[];
+  fillColor: string;
+  iconDimensions: number;
+};
+
+function IconRow({ iconsConfig, fillColor, iconDimensions }: IconRowProps) {
+  return (
+    <div className="flex items-center gap-2 text-stone-900">
+      {iconsConfig.map(({ IconComponent, onClick = () => {} }, index) => (
+        <button key={index} onClick={onClick}>
+          <IconComponent
+            weight="fill"
+            size={iconDimensions}
+            color={fillColor}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function PlaybackControls({
+  iconDimensions,
+  fillColor,
+  isPlaying = false,
+  setIsPlaying,
+  setActiveYear,
+}: {
+  iconDimensions: number;
+  fillColor: string;
+  isPlaying: boolean;
+  setIsPlaying: Dispatch<SetStateAction<boolean>>;
+  setActiveYear: Dispatch<SetStateAction<number>>;
+}) {
+  const playbackIconsConfig = useMemo(() => {
+    const PauseOrPlayIcon = isPlaying ? PauseIcon : PlayIcon;
+    return [
+      {
+        IconComponent: RewindIcon,
+        onClick: () =>
+          setActiveYear((prevYear) =>
+            prevYear === YEARS[0] ? YEARS[YEARS.length - 1] : prevYear - 1
+          ),
+      },
+      {
+        IconComponent: PauseOrPlayIcon,
+        onClick: () => setIsPlaying((prevIsPlaying) => !prevIsPlaying),
+      },
+      {
+        IconComponent: FastForwardIcon,
+        onClick: () =>
+          setActiveYear((prevYear) =>
+            prevYear === YEARS[YEARS.length - 1] ? YEARS[0] : prevYear + 1
+          ),
+      },
+    ];
+  }, [isPlaying, setIsPlaying, setActiveYear]);
+
+  return (
+    <IconRow
+      iconsConfig={playbackIconsConfig}
+      fillColor={fillColor}
+      iconDimensions={iconDimensions}
+    />
+  );
+}
+
+function VolumeControls({
+  iconDimensions,
+  fillColor,
+}: {
+  iconDimensions: number;
+  fillColor: string;
+}) {
+  const iconsConfig = [
+    { IconComponent: SpeakerSimpleLowIcon, onClick: () => {} },
+    { IconComponent: SpeakerSimpleHighIcon, onClick: () => {} },
+  ];
+  return (
+    <IconRow
+      iconsConfig={iconsConfig}
+      fillColor={fillColor}
+      iconDimensions={iconDimensions}
+    />
+  );
+}
 function Projects({ xl }: { xl: boolean }) {
   return (
     <div className="grid xl:grid-cols-2 gap-2 w-max-content max-w-3xl xl:w-4/5">
