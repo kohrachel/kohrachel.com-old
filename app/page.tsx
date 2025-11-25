@@ -231,10 +231,14 @@ export default function Home() {
 
       {/* Fourth panel */}
       <div className="h-screen w-full flex flex-col bg-secondary">
-        <div className="w-full h-full px-24">
-          <div className="w-full h-1/2 bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary"></div>
+        <div className="w-full h-1/2 px-24">
+          <div className="w-full h-full bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary"></div>
         </div>
-        <div className="w-full h-full"></div>
+        <div className="w-full h-full flex items-start justify-center">
+          <p className="text-stone-900 text-6xl font-serif font-semibold italic pt-10">
+            ...but the journey has just started
+          </p>
+        </div>
       </div>
     </div>
   );
