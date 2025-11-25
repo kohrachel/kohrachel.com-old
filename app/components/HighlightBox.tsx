@@ -48,7 +48,9 @@ const CodeSnippet = ({ code }: { code: string }) => {
       >
         <div className="w-full h-full rounded-xl overflow-hidden">
           <span
-            className="text-sm text-purple-500 bg-purple-50 border border-purple-200 p-2 rounded-t-xl flex items-center gap-2 cursor-pointer"
+            className={`text-sm text-purple-500 bg-purple-50 border border-purple-200 p-2 flex items-center gap-2 cursor-pointer ${
+              showCode ? "rounded-t-xl border-b-0" : "rounded-xl"
+            }`}
             onClick={() => setShowCode(!showCode)}
           >
             {showCode ? (
