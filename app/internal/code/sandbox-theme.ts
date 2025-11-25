@@ -69,3 +69,38 @@ export const Custom: SandpackTheme = {
     lineHeight: "20px",
   },
 };
+
+export const JoshTheme: SandpackTheme = {
+  colors: {
+    surface1: "#0F111A",
+    surface2: "#1A1C25",
+    surface3: "#3B3F51",
+    clickable: "#8F93A2",
+    base: "#8F93A2",
+    disabled: "#525975",
+    hover: "#FFFFFF",
+    accent: "#80CBC4",
+    error: "#FF5370",
+    errorSurface: "#FF537020",
+  },
+  syntax: {
+    plain: "#FFFFFF",
+    comment: {
+      color: "#6c8a99",
+      fontStyle: "italic",
+    },
+    keyword: "#C792EA",
+    tag: "#ff38a9",
+    punctuation: "#b9c4d0",
+    definition: "#ff38a9",
+    property: "#a3ffea",
+    static: "#b88cf2",
+    string: "#ffd500",
+  },
+  font: {
+    body: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
+    mono: '"Fira Mono", "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", Monaco, "Lucida Console", monospace',
+    size: "13px",
+    lineHeight: "20px",
+  },
+};
