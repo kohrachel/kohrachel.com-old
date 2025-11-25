@@ -37,6 +37,7 @@ export default function HighlightBox({
 const CodeSnippet = ({ code }: { code: string }) => {
   const { theme } = useTheme();
   const [showCode, setShowCode] = useState(false);
+  const transitionConfig = `transition-all duration-500 ease-in-out`;
 
   return (
     <>
@@ -53,7 +54,7 @@ const CodeSnippet = ({ code }: { code: string }) => {
       >
         <div className="w-full h-full rounded-xl overflow-hidden border border-purple-200">
           <span
-            className={`text-sm text-purple-500 bg-purple-50 p-2 flex items-center gap-2 cursor-pointer transition-all duration-500 ${
+            className={`text-sm text-purple-500 bg-purple-50 p-2 flex items-center gap-2 cursor-pointer ${transitionConfig} ${
               showCode
                 ? "rounded-t-xl border-b border-purple-200"
                 : "rounded-xl"
@@ -61,7 +62,7 @@ const CodeSnippet = ({ code }: { code: string }) => {
             onClick={() => setShowCode(!showCode)}
           >
             <span
-              className={`transition-transform duration-500 ${
+              className={`${transitionConfig} ${
                 showCode ? "rotate-0" : "rotate-0"
               }`}
             >
@@ -74,7 +75,7 @@ const CodeSnippet = ({ code }: { code: string }) => {
             {showCode ? "Hide code" : "Show code"}
           </span>
           <div
-            className={`transition-all duration-500 ease-in-out overflow-hidden ${
+            className={`${transitionConfig} overflow-hidden ${
               showCode ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"
             }`}
           >
