@@ -94,7 +94,7 @@ export default function Home() {
             <TimeSinceEvent initialEventDate={new Date("2024-07-24")} />
           </HighlightBox>
         </div>
-        <div className="w-2/3 flex flex-col items-center justify-center p-10 rounded-l-[3rem] bg-primary my-3 border-8 border-r-0 border-white">
+        <div className="w-2/3 flex flex-col items-center justify-center p-10 rounded-l-[3rem] bg-primary my-4 shadow-md shadow-tertiary">
           <p className="text-stone-900 text-8xl font-serif font-semibold italic">
             I&apos;m a junior at Vanderbilt University in Nashville, TN.
           </p>
@@ -110,7 +110,7 @@ export default function Home() {
           </p>
         </div>
         <div className="w-full h-full px-24">
-          <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-center">
+          <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary">
             <div className="w-1/2 p-5 rounded-xl bg-accent">
               <div className="relative">
                 <img
@@ -227,6 +227,14 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Fourth panel */}
+      <div className="h-screen w-full flex flex-col bg-secondary">
+        <div className="w-full h-full px-24">
+          <div className="w-full h-1/2 bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary"></div>
+        </div>
+        <div className="w-full h-full"></div>
       </div>
     </div>
   );
