@@ -70,7 +70,8 @@ export const Custom: SandpackTheme = {
   },
 };
 
-export const JoshTheme: SandpackTheme = {
+// Derived from https://www.joshwcomeau.com/themes/dark.json
+export const JoshComeauDark: SandpackTheme = {
   colors: {
     surface1: "#0F111A",
     surface2: "#1A1C25",
@@ -96,6 +97,42 @@ export const JoshTheme: SandpackTheme = {
     property: "#a3ffea",
     static: "#b88cf2",
     string: "#ffd500",
+  },
+  font: {
+    body: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
+    mono: '"Fira Mono", "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", Monaco, "Lucida Console", monospace',
+    size: "13px",
+    lineHeight: "20px",
+  },
+};
+
+// Derived from https://www.joshwcomeau.com/themes/light.json
+export const JoshComeauLight: SandpackTheme = {
+  colors: {
+    surface1: "#faf5ff",
+    surface2: "#f3e8ff",
+    surface3: "#e9d5ff",
+    clickable: "#6F6F6F",
+    base: "#000000",
+    disabled: "#767676",
+    hover: "#000000",
+    accent: "#007ACC",
+    error: "#cd3131",
+    errorSurface: "#cd313120",
+  },
+  syntax: {
+    plain: "#000000",
+    comment: {
+      color: "#467790",
+      fontStyle: "italic",
+    },
+    keyword: "#0000ff",
+    tag: "#DA0079",
+    punctuation: "#000000",
+    definition: "#DA0079",
+    property: "#DA0079",
+    static: "#bf00b8",
+    string: "#651fff",
   },
   font: {
     body: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
