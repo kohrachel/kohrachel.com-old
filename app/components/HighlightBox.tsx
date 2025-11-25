@@ -41,7 +41,7 @@ const CodeSnippet = ({ code }: { code: string }) => {
 
   return (
     <>
-      <hr className="border-purple-300 my-4" />
+      <hr className="border-secondary my-4" />
       <SandpackProvider
         theme={theme === "dark" ? JoshComeauDark : JoshComeauLight}
         files={{
@@ -52,12 +52,10 @@ const CodeSnippet = ({ code }: { code: string }) => {
         }}
         template="vanilla"
       >
-        <div className="w-full h-full rounded-xl overflow-hidden border border-purple-200">
+        <div className="w-full h-full rounded-xl overflow-hidden border border-secondary">
           <span
-            className={`text-sm text-purple-500 bg-purple-50 p-2 flex items-center gap-2 cursor-pointer ${transitionConfig} ${
-              showCode
-                ? "rounded-t-xl border-b border-purple-200"
-                : "rounded-xl"
+            className={`text-sm text-purple-500 bg-purple-100 p-2 flex items-center gap-2 cursor-pointer ${transitionConfig} ${
+              showCode ? "rounded-t-xl border-b border-secondary" : "rounded-xl"
             }`}
             onClick={() => setShowCode(!showCode)}
           >

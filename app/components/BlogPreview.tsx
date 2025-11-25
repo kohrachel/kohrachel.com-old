@@ -5,7 +5,7 @@ import { first } from "../utils";
 export default function BlogPreview() {
   return (
     <div className="h-screen flex p-3 xl:p-6">
-      <div className="w-full h-[99%] xl:h-max xl:h-stretch flex flex-col xl:flex-row rounded-xl bg-purple-100 outline outline-purple-200 shadow-xl shadow-black/30">
+      <div className="w-full h-[99%] xl:h-max xl:h-stretch flex flex-col xl:flex-row rounded-xl bg-primary outline outline-secondary shadow-xl shadow-black/30">
         <div className="w-full h-1/4 xl:w-1/3 xl:h-full flex flex-col justify-between px-8 pt-8 xl:py-16">
           <div className="flex flex-col gap-2 xl:gap-8">
             <p className="text-stone-900 text-3xl xl:text-5xl font-serif font-bold italic">
@@ -23,14 +23,14 @@ export default function BlogPreview() {
         </div>
 
         <div className="w-full xl:w-2/3 p-2 h-3/4">
-          <div className="flex flex-col justify-between h-full p-5 xl:p-9 rounded-lg gap-11 outline outline-purple-200 bg-white overflow-y-scroll">
+          <div className="flex flex-col justify-between h-full p-5 xl:p-9 rounded-lg gap-11 outline outline-secondary bg-white overflow-y-scroll">
             <div className="p-1">
               <BlogPosts />
             </div>
             <div className="flex justify-center text-center">
               <Link
                 href="/blog"
-                className="text-stone-800 text-xl flex justify-center gap-2 w-72 rounded-full p-4 font-serif font-bold italic bg-purple-100 border border-dashed border-violet-300 hover:bg-purple-200 hover:scale-105 transition-all duration-500"
+                className="text-stone-800 text-xl flex justify-center gap-2 w-72 rounded-full p-4 font-serif font-bold italic bg-primary border border-dashed border-violet-300 hover:bg-purple-200 hover:scale-105 transition-all duration-500"
               >
                 <svg
                   role="img"
@@ -59,7 +59,7 @@ const BlogPosts = () => {
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-7">
       {first(posts, 4).map((post, index) => (
         <Link href={`/blog?index=${index}`} key={index} className="rounded-xl">
-          <div className="flex flex-col justify-between items-start group rounded-xl p-4 h-max xl:h-[18rem] outline-2 outline-dashed outline-purple-300 hover:outline-purple-700 transition-all duration-500">
+          <div className="flex flex-col justify-between items-start group rounded-xl p-4 h-max xl:h-[18rem] outline-2 outline-dashed outline-tertiary hover:outline-purple-700 transition-all duration-500">
             <div className="text-xs uppercase text-stone-500">{post.date}</div>
             <div className="flex flex-col gap-4 items-start">
               <p className="text-stone-900 text-3xl group-hover:text-stone-500 font-serif font-bold italic transition-all duration-300">

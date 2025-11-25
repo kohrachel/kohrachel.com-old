@@ -37,10 +37,10 @@ export default function TimeSinceEvent({
   }, [initialEventDate, updateInterval]);
 
   return (
-    <div className="p-1 rounded-xl border border-solid border-purple-200 bg-purple-100 shadow-md shadow-purple-300/50">
+    <div className="p-1 rounded-xl border border-solid border-secondary bg-primary shadow-md shadow-tertiary/50">
       <p className="text-md py-1 px-2">Time spent coding:</p>
 
-      <div className="grid grid-cols-4 grid-rows-2 rounded-xl border border-purple-200 p-4 bg-white justify-items-center items-center gap-1">
+      <div className="grid grid-cols-4 grid-rows-2 rounded-xl border border-secondary p-4 bg-white justify-items-center items-center gap-1">
         <span className="text-xs">DAYS</span>
         <span className="text-xs">HOURS</span>
         <span className="text-xs">MINUTES</span>

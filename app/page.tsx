@@ -7,6 +7,7 @@ import { TimeSinceEventCode } from "./CodeSnippets";
 import HighlightBox from "./components/HighlightBox";
 import TimeSinceEvent from "./components/TimeSinceEvent";
 
+const transitionConfig = `transition-all duration-500`;
 export default function Home() {
   const { width } = useWindowSize();
   const widthClass = useMemo((): WidthType => {
@@ -31,11 +32,13 @@ export default function Home() {
           {widthClass !== "xl" && (
             <div className="w-60 px-5 pb-6">
               <div className="rounded-[3rem]">
-                <div className="overflow-hidden relative rounded-[3rem] outline-[6px] outline-purple-100 outline-dotted outline-offset-8 hover:outline-purple-300 hover:outline-8 transition-all duration-500">
+                <div
+                  className={`overflow-hidden relative rounded-[3rem] outline-[6px] outline-primary outline-dotted outline-offset-8 hover:outline-tertiary hover:outline-8 ${transitionConfig}`}
+                >
                   <img
                     src="/assets/hello_square.jpg"
                     alt="hello"
-                    className="rounded-[3rem] w-96 min-h-content hover:outline-stone-100 transition-all duration-500 hover:scale-105"
+                    className={`rounded-[3rem] w-96 min-h-content hover:outline-stone-100 ${transitionConfig} hover:scale-105`}
                   />
                 </div>
               </div>
@@ -68,11 +71,13 @@ export default function Home() {
         {widthClass === "xl" && (
           <div className="w-2/3 flex flex-col items-start justify-center w-max-content px-5">
             <div className="rounded-3xl">
-              <div className="overflow-hidden relative rounded-3xl outline-[6px] outline-purple-100 outline-dotted outline-offset-8 hover:outline-purple-300 hover:outline-offset-[16px] hover:outline-8 transition-all duration-500">
+              <div
+                className={`overflow-hidden relative rounded-3xl outline-[6px] outline-primary outline-dotted outline-offset-8 hover:outline-tertiary hover:outline-offset-[16px] hover:outline-8 ${transitionConfig}`}
+              >
                 <img
                   src="/assets/hello.jpg"
                   alt="hello"
-                  className="rounded-3xl w-96 min-h-content hover:outline-stone-100 transition-all duration-500 hover:scale-105"
+                  className={`rounded-3xl w-96 min-h-content hover:outline-stone-100 ${transitionConfig} hover:scale-105`}
                 />
               </div>
             </div>
@@ -105,7 +110,7 @@ function Projects({ xl }: { xl: boolean }) {
         <Link
           href={project.href}
           key={project.key}
-          className="flex flex-col border border-dashed w-stretch rounded-2xl p-4 border-violet-300 hover:bg-purple-100 transition-all duration-500"
+          className={`flex flex-col border border-dashed w-stretch rounded-2xl p-4 border-violet-300 hover:bg-purple-100 ${transitionConfig}`}
           target="_blank"
         >
           <div className="mb-1 flex flex-row gap-2">
@@ -123,7 +128,7 @@ function Projects({ xl }: { xl: boolean }) {
       {/* TODO: make projects page (maybe put in about? or create separate portfolio page) */}
       <Link
         href="https://github.com/kohrachel"
-        className="group text-stone-900 text-sm flex justify-center items-center gap-2 border border-dashed w-stretch rounded-2xl p-4 bg-purple-100 border-violet-300 hover:bg-purple-200 transition-all duration-500"
+        className={`group text-stone-900 text-sm flex justify-center items-center gap-2 border border-dashed w-stretch rounded-2xl p-4 bg-purple-100 border-violet-300 hover:bg-purple-200 ${transitionConfig}`}
         target="_blank"
       >
         <p className="text-stone-900 font-bold font-serif text-center text-xl">
@@ -132,7 +137,7 @@ function Projects({ xl }: { xl: boolean }) {
         <svg
           height="12"
           strokeLinejoin="round"
-          className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-500 text-purple-600"
+          className={`group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${transitionConfig} text-purple-600`}
           viewBox="0 0 16 16"
           width="12"
         >
@@ -218,7 +223,7 @@ const Socials = () => {
           href={social.href}
           target="_blank"
           key={social.name}
-          className="hover:scale-110 transition-all duration-500"
+          className={`hover:scale-110 ${transitionConfig}`}
           aria-label={social.name}
         >
           {social.svg}
