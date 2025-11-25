@@ -111,10 +111,10 @@ export default function Home() {
         </div>
         <div className="w-full h-full px-24">
           <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-center shadow-md shadow-tertiary">
-            <div className="w-1/2 p-5 rounded-xl bg-accent">
+            <div className="w-3/5 p-5 rounded-xl bg-violet-400">
               <div className="relative">
                 <img
-                  src="/assets/world-map.png"
+                  src="/assets/world-map-2.png"
                   alt="world map"
                   className="object-contain rounded-lg border border-secondary w-full"
                 />
@@ -122,9 +122,9 @@ export default function Home() {
                 {/* Coordinates: (0,0) = top-left, (1,1) = bottom-right */}
                 {(() => {
                   // Start: Malaysia
-                  const [startX, startY] = [0.84, 0.625];
+                  const [startX, startY] = [0.916, 0.605];
                   // End: Nashville, TN
-                  const [endX, endY] = [0.26, 0.45];
+                  const [endX, endY] = [0.18, 0.37];
 
                   // World map is 16:9 aspect ratio, so use viewBox that matches
                   const viewBoxWidth = 160;
@@ -165,22 +165,31 @@ export default function Home() {
                       />
                       {/* Animated plane */}
                       <g>
-                        <image
-                          href="/assets/plane.png"
-                          x={`-${planeDimensionMultiplier * 7.68}`}
-                          y={`-${planeDimensionMultiplier * 5.12}`}
-                          width={`${planeDimensionMultiplier * 15.36}`}
-                          preserveAspectRatio="xMidYMid meet"
-                          transform="rotate(180)"
+                        <animateMotion
+                          dur="10s"
+                          repeatCount="indefinite"
+                          rotate="auto"
                         >
-                          <animateMotion
+                          <mpath href="#plane-path" />
+                        </animateMotion>
+                        <g transform="rotate(180)">
+                          <animateTransform
+                            attributeName="transform"
+                            type="scale"
+                            values="0;1;1;0"
+                            keyTimes="0;0.25;0.75;1"
                             dur="10s"
                             repeatCount="indefinite"
-                            rotate="auto"
-                          >
-                            <mpath href="#plane-path" />
-                          </animateMotion>
-                        </image>
+                            additive="sum"
+                          />
+                          <image
+                            href="/assets/plane.png"
+                            x={`-${planeDimensionMultiplier * 7.68}`}
+                            y={`-${planeDimensionMultiplier * 5.12}`}
+                            width={`${planeDimensionMultiplier * 15.36}`}
+                            preserveAspectRatio="xMidYMid meet"
+                          />
+                        </g>
                       </g>
                     </svg>
                   );
@@ -192,7 +201,7 @@ export default function Home() {
                   MYS -&gt; USA
                 </p>
                 <p className="text-secondary text-xs font-mono max-h-fit">
-                  (source: mapchart.net)
+                  (🗺️: mapchart.net)
                 </p>
               </div>
             </div>
