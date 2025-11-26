@@ -30,15 +30,15 @@
 
 /* Dark mode using class */
 .dark {
-  --background: var(--background-dark);
-  --foreground: var(--foreground-dark);
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
 }
 
 /* System preference dark mode (fallback) */
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --background: var(--background-dark);
-    --foreground: var(--foreground-dark);
+    --background: var(--background-light);
+    --foreground: var(--foreground-light);
   }
 }
 
