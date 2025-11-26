@@ -216,7 +216,7 @@ export default function Home() {
       <div className="h-screen w-full flex flex-col bg-secondary">
         <div className="w-full h-1/3 p-6 flex items-center justify-center">
           <p className="text-stone-900 text-8xl font-serif font-semibold italic text-center">
-            We&apos;ve come a long way...
+            I&apos;m a little of a writer...
           </p>
         </div>
         <div className="w-full h-full px-24">
@@ -244,18 +244,29 @@ export default function Home() {
           <div className="w-full h-full bg-primary rounded-b-[3rem] flex flex-col gap-4 items-center pt-2 justify-start shadow-md shadow-tertiary">
             <div className="w-3/5 p-5 rounded-xl bg-accent flex flex-col gap-3">
               <div className="w-full h-full font-mono bg-violet-800 rounded-sm text-white p-2 flex justify-between">
-                <p className="w-full flex items-center gap-2">
-                  <span className="w-12">{activeYear}</span>
-                  {YearIcon && <YearIcon size={24} color="#fff" />}
-                  <span className="w-full">
-                    {YEARS.find(({ year }) => year === activeYear)?.description}
-                  </span>
-                </p>
+                {isPlaying ? (
+                  <>
+                    <p className="w-full flex items-center gap-2">
+                      <span className="w-12">{activeYear}</span>
+                      {YearIcon && <YearIcon size={24} color="#fff" />}
+                      <span className="w-full">
+                        {
+                          YEARS.find(({ year }) => year === activeYear)
+                            ?.description
+                        }
+                      </span>
+                    </p>
 
-                <p>
-                  {YEARS.findIndex(({ year }) => year === activeYear) + 1}/
-                  {YEARS.length}
-                </p>
+                    <p>
+                      {YEARS.findIndex(({ year }) => year === activeYear) + 1}/
+                      {YEARS.length}
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-secondary">
+                    hit the play button for a year-by-year recap
+                  </p>
+                )}
               </div>
               <div className="flex items-center gap-2 justify-center py-2">
                 <PlaybackControls
@@ -272,7 +283,7 @@ export default function Home() {
         </div>
         <div className="w-full h-full flex items-start justify-center">
           <p className="text-stone-900 text-6xl font-serif font-semibold italic pt-10">
-            ...but the journey has just started
+            ...but I prefer to build stuff
           </p>
         </div>
       </div>
