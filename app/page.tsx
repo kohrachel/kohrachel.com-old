@@ -14,7 +14,13 @@ import {
 } from "@phosphor-icons/react";
 import { useWindowSize } from "hooks/useWindowSize";
 import Link from "next/link";
-import React, { Dispatch, SetStateAction, useMemo, useState } from "react";
+import React, {
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { WidthType } from "types/globals";
 import { TimeSinceEventCode } from "./CodeSnippets";
 import AirplanePath from "./components/AirplanePath";
@@ -24,8 +30,10 @@ import TimeSinceEvent from "./components/TimeSinceEvent";
 
 const transitionConfig = `transition-all duration-500`;
 
+type LIST_OF_YEARS = 2022 | 2023 | 2024 | 2025;
+
 type YearT = {
-  year: number;
+  year: LIST_OF_YEARS;
   icon: Icon;
   description: string;
 };
@@ -36,6 +44,68 @@ const YEARS: YearT[] = [
   { year: 2024, icon: CodeIcon, description: "console.log('Hello World')" },
   { year: 2025, icon: DesktopIcon, description: "Created this blog :)" },
 ];
+
+const GALLERY_ITEMS_ALL_YEARS = {
+  2022: [
+    {
+      title: "keyboard",
+    },
+    {
+      title: "DVORAK",
+    },
+    {
+      title: "+",
+    },
+    {
+      title: "indelible",
+    },
+  ],
+  2023: [
+    {
+      title: "vanderbilt",
+    },
+    {
+      title: "EEAAO",
+    },
+    {
+      title: "last minutes",
+    },
+  ],
+  2024: [
+    {
+      title: "life (is a stained glass window)",
+    },
+    {
+      title: "cloudwalking",
+    },
+    {
+      title: "last minutes",
+    },
+    {
+      title: "letters to july",
+    },
+    {
+      title: "5 scrapped NYT bestsellers",
+    },
+  ],
+  2025: [
+    {
+      title: "blog about a blog",
+    },
+    {
+      title: "you don't exist",
+    },
+    {
+      title: "maybe life is like sudoku",
+    },
+    {
+      title: "last minutes",
+    },
+    {
+      title: "brace yourself",
+    },
+  ],
+};
 
 export default function Home() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -53,9 +123,17 @@ export default function Home() {
     return "xs";
   }, [width]);
 
-  const [activeYear, setActiveYear] = useState<number>(YEARS[0].year);
+  const [activeYear, setActiveYear] = useState<LIST_OF_YEARS>(YEARS[0].year);
 
   const YearIcon = YEARS.find(({ year }) => year === activeYear)?.icon;
+
+  const getGalleryItems = (activeYear: 2022 | 2023 | 2024 | 2025) => {
+    return GALLERY_ITEMS_ALL_YEARS[activeYear];
+  };
+
+  useEffect(() => {
+    getGalleryItems(activeYear);
+  }, [activeYear]);
 
   return (
     <div className="h-max w-full flex flex-col">
@@ -143,15 +221,19 @@ export default function Home() {
         </div>
         <div className="w-full h-full px-24">
           <div className="w-full h-full bg-primary rounded-t-[3rem] flex flex-col gap-4 items-center justify-end pb-2 shadow-md shadow-tertiary">
-            <PolaroidWide
-              imageSrc="/assets/world-map-2.png"
-              imageAlt="world map"
-              overlay={<AirplanePath />}
-              footer={{
-                leftText: "MYS -> USA",
-                rightText: "(🗺️: mapchart.net)",
-              }}
-            />
+            {isPlaying ? (
+              <PolaroidWide galleryItems={getGalleryItems(activeYear)} />
+            ) : (
+              <PolaroidWide
+                imageSrc="/assets/world-map-2.png"
+                imageAlt="world map"
+                overlay={<AirplanePath />}
+                footer={{
+                  leftText: "MYS -> USA",
+                  rightText: "(🗺️: mapchart.net)",
+                }}
+              />
+            )}
           </div>
         </div>
       </div>
@@ -175,15 +257,15 @@ export default function Home() {
                   {YEARS.length}
                 </p>
               </div>
-              <div className="flex items-center gap-2 justify-between py-2">
+              <div className="flex items-center gap-2 justify-center py-2">
                 <PlaybackControls
-                  iconDimensions={24}
+                  iconDimensions={36}
                   fillColor="#fff"
                   isPlaying={isPlaying}
                   setIsPlaying={setIsPlaying}
                   setActiveYear={setActiveYear}
                 />
-                <VolumeControls iconDimensions={24} fillColor="#5b21b6" />
+                {/* <VolumeControls iconDimensions={24} fillColor="#5b21b6" /> */}
               </div>
             </div>
           </div>
@@ -241,7 +323,7 @@ function PlaybackControls({
   fillColor: string;
   isPlaying: boolean;
   setIsPlaying: Dispatch<SetStateAction<boolean>>;
-  setActiveYear: Dispatch<SetStateAction<number>>;
+  setActiveYear: Dispatch<SetStateAction<2022 | 2023 | 2024 | 2025>>;
 }) {
   const playbackIconsConfig = useMemo(() => {
     const PauseOrPlayIcon = isPlaying ? PauseIcon : PlayIcon;
