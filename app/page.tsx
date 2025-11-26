@@ -146,7 +146,7 @@ export default function Home() {
             <PolaroidWide
               imageSrc="/assets/world-map-2.png"
               imageAlt="world map"
-              polaroidImage={<AirplanePath />}
+              overlay={<AirplanePath />}
               footer={{
                 leftText: "MYS -> USA",
                 rightText: "(🗺️: mapchart.net)",
