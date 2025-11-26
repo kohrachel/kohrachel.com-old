@@ -16,11 +16,11 @@ export default function PolaroidWide({
 }: PolaroidWideProps) {
   return (
     <div className="relative w-3/5 px-7 pt-14 rounded-xl bg-violet-500">
-      <div className="relative">
+      <div className="relative aspect-video w-full rounded-sm">
         <img
           src={imageSrc}
           alt={imageAlt}
-          className="object-contain rounded-sm border border-secondary w-full"
+          className="object-contain w-full h-full"
         />
         {polaroidImage}
       </div>
