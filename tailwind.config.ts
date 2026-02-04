@@ -20,6 +20,7 @@ export default {
           dark: "var(--foreground-dark)",
           DEFAULT: "var(--foreground)",
         },
+        accent: "var(--accent)",
       },
       fontFamily: {
         mono: ["var(--font-geist-mono)"],
