@@ -2,7 +2,7 @@
 import { useWindowSize } from "hooks/useWindowSize";
 import Link from "next/link";
 import React from "react";
-import { posts } from "./blog/data";
+import { posts } from "./old/blog/data";
 import { first } from "./utils";
 
 export default function Home() {

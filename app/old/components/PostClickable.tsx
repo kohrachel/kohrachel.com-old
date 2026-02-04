@@ -1,4 +1,4 @@
-import { PostType } from "app/blog/data";
+import { PostType } from "app/old/blog/data";
 import React from "react";
 
 type PostClickableProps = {

@@ -1,5 +1,5 @@
 "use client";
-import SinglePost from "@/components/SinglePost";
+import SinglePost from "app/old/components/SinglePost";
 import { first } from "app/utils";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
