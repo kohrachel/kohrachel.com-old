@@ -36,11 +36,12 @@ type PostTagRow = {
 export default async function PostPage({
   params,
 }: {
-  params: { post_id: string };
+  params: Promise<{ post_id: string }>;
 }) {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
-  const postId = Number(params.post_id);
+  const { post_id } = await params;
+  const postId = Number(post_id);
 
   if (!Number.isFinite(postId)) {
     return (
