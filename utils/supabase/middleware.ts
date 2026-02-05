@@ -12,12 +12,13 @@ export const createClient = (request: NextRequest) => {
     },
   });
 
-  const supabase = createServerClient(supabaseUrl!, supabaseKey!, {
+  createServerClient(supabaseUrl!, supabaseKey!, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
       },
       setAll(cookiesToSet) {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         cookiesToSet.forEach(({ name, value, options }) =>
           request.cookies.set(name, value)
         );
