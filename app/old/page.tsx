@@ -1,9 +1,9 @@
 "use client";
+import { posts } from "@/app/old/blog/data";
+import { first } from "@/app/utils";
 import { useWindowSize } from "hooks/useWindowSize";
 import Link from "next/link";
 import React from "react";
-import { posts } from "./old/blog/data";
-import { first } from "./utils";
 
 export default function Home() {
   const { width } = useWindowSize();

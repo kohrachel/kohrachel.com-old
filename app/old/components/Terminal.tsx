@@ -1,5 +1,5 @@
 "use client";
-import { getFirstWord } from "app/utils";
+import { getFirstWord } from "@/app/utils";
 import React, { useEffect, useRef, useState } from "react";
 import { MESSAGES } from "./messages";
 

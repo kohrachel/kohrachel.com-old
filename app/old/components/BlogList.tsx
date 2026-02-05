@@ -1,10 +1,10 @@
 "use client";
-import SinglePost from "app/old/components/SinglePost";
-import { first } from "app/utils";
+import { posts, PostType } from "@/app/old/blog/data";
+import SinglePost from "@/app/old/components/SinglePost";
+import { first } from "@/app/utils";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { posts, PostType } from "../blog/data";
 import { PostClickable } from "./PostClickable";
 
 export default function BlogList() {
