@@ -40,22 +40,7 @@ export default async function App() {
     }),
   }));
 
-  const postsWithUpdatedCounts = await Promise.all(
-    postsWithTags.map(async (post) => {
-      const nextCount = (post.view_count ?? 0) + 1;
-      const { data } = await supabase
-        .from("posts")
-        .update({ view_count: nextCount })
-        .eq("id", post.id)
-        .select("view_count")
-        .single();
-
-      return {
-        ...post,
-        view_count: data?.view_count ?? post.view_count,
-      };
-    })
-  );
+  const postsWithUpdatedCounts = postsWithTags;
   return (
     <div className="min-h-screen w-screen flex flex-col">
       {/* TODO: HEADER */}

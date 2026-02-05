@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type BlogPostRowData = {
   id: number;
   created_at: string;
@@ -50,7 +52,9 @@ export default function BlogPostRow({ post }: BlogPostRowProps) {
       }}
     >
       <div className="postTitle text-lg font-semibold">
-        {post.title ?? "Untitled"}
+        <Link className="hover:underline" href={`/${post.id}`}>
+          {post.title ?? "Untitled"}
+        </Link>
       </div>
       <div className="postCreatedAt text-right">
         {formatDate(post.created_at)}
