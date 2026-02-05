@@ -97,13 +97,19 @@ export default async function PostPage({
       <div className="w-full max-w-3xl px-6 py-12">
         <div className="flex flex-col gap-3">
           <h1 className="text-3xl font-semibold">{post.title ?? "Untitled"}</h1>
-          <p className="text-sm text-black/70">{formatDate(post.created_at)}</p>
+          <div className="flex flex-row justify-between">
+            <p className="text-sm text-black/70">
+              {formatDate(post.created_at)}
+            </p>
+            <p className="text-sm text-black/70">
+              {viewCount !== 1 ? `${viewCount} views` : `${viewCount} view`}
+            </p>
+          </div>
+          {tags.length > 0 && (
+            <p className="text-sm text-black/70">Tags: {tags.join(", ")}</p>
+          )}
           <p className="text-base text-black/85">
             {post.description ?? "No description yet."}
-          </p>
-          <p className="text-sm text-black/70">Views: {viewCount}</p>
-          <p className="text-sm text-black/70">
-            Tags: {tags.length ? tags.join(", ") : "No tags"}
           </p>
         </div>
       </div>
