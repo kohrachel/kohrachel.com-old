@@ -1,23 +1,16 @@
-export type ParagraphChunk = {
-  type: "paragraph";
-  text: string;
-};
+import type { Descendant } from "slate";
 
-// Add future chunk types to this union (e.g. ImageChunk, CodeChunk, HeadingChunk)
-export type ContentChunk = ParagraphChunk;
+export type { Descendant };
 
-export function isParagraphChunk(chunk: ContentChunk): chunk is ParagraphChunk {
-  return chunk.type === "paragraph";
-}
-
-export function parseContent(raw: unknown): ContentChunk[] {
+/**
+ * Safely parse the raw JSONB `content` column into Slate's Descendant[].
+ * Returns an empty array if the data is missing or malformed.
+ */
+export function parseContent(raw: unknown): Descendant[] {
   if (!Array.isArray(raw)) return [];
 
   return raw.filter(
-    (item): item is ContentChunk =>
-      typeof item === "object" &&
-      item !== null &&
-      "type" in item &&
-      typeof item.type === "string"
+    (item): item is Descendant =>
+      typeof item === "object" && item !== null && "children" in item
   );
 }
