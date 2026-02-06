@@ -1,5 +1,6 @@
 "use client";
 
+import { CustomElement, CustomText } from "@/app/old/types/internal-editor";
 import { redirect } from "next/navigation";
 import { useCallback, useState } from "react";
 import {
@@ -18,7 +19,6 @@ import {
   Slate,
   withReact,
 } from "slate-react";
-import { CustomElement, CustomText } from "types/internal-editor";
 
 declare module "slate" {
   interface CustomTypes {

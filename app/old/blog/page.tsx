@@ -1,5 +1,5 @@
+import BlogList from "@/app/old/components/BlogList";
 import { Suspense } from "react";
-import BlogList from "../components/BlogList";
 
 export default function Blog() {
   return (

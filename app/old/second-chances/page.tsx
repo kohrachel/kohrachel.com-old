@@ -1,4 +1,4 @@
-import Terminal from "@/components/Terminal";
+import Terminal from "@/app/old/components/Terminal";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 

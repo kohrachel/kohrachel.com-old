@@ -1,5 +1,5 @@
 "use client";
-import { PostType } from "../blog/data";
+import { PostType } from "@/app/old/blog/data";
 import { Heading, Paragraph, Title } from "./blog-components";
 
 export default function SinglePost({ post }: { post: PostType }) {
