@@ -22,7 +22,7 @@ export default function AdminLayout({
     <div className="min-h-screen flex flex-col">
       <nav className="flex items-center justify-between px-6 py-3 border-b border-accent-light/20">
         <div className="flex items-center gap-6">
-          <Link href="/admin" className="font-semibold text-lg font-serif">
+          <Link href="/admin" className="font-semibold text-lg">
             Admin
           </Link>
           <Link
@@ -35,7 +35,7 @@ export default function AdminLayout({
             href="/"
             className="text-sm text-accent-light/70 hover:text-accent-light"
           >
-            View site
+            Back to homepage
           </Link>
         </div>
         <button
