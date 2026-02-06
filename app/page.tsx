@@ -44,16 +44,8 @@ export default async function App() {
   return (
     <div className="min-h-screen w-screen flex flex-col">
       {/* TODO: MAIN CONTENT */}
-      <div className="h-fit w-screen flex flex-col justify-center items-center align-middle">
-        <div
-          className="postTable w-full px-6 py-10 bg-secondary"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1fr) auto",
-            columnGap: "2rem",
-            rowGap: "2rem",
-          }}
-        >
+      <div className="h-fit w-screen flex flex-col justify-center items-center align-middle py-12">
+        <div className="w-[90%] lg:w-3/4 grid grid-cols-subgrid grid-rows-[repeat(3,auto)] col-span-full gap-y-5 pb-6 text-sm text-accent-light">
           {postsWithUpdatedCounts.map((post) => (
             <BlogPostRow key={post.id} post={post} />
           ))}

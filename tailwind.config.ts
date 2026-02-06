@@ -25,11 +25,13 @@ export default {
           DEFAULT: "var(--accent)",
         },
         secondary: "var(--secondary)",
+        tertiary: "var(--tertiary)",
       },
       fontFamily: {
         mono: ["var(--font-geist-mono)"],
         sans: ["var(--font-montserrat)"],
         serif: ["var(--font-eb-garamond)"],
+        handwritten: ["var(--font-qwitcher-grypen)"],
       },
     },
   },

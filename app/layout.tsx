@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Geist_Mono, Montserrat } from "next/font/google";
+import {
+  EB_Garamond,
+  Geist_Mono,
+  Montserrat,
+  Qwitcher_Grypen,
+} from "next/font/google";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import "./globals.css";
@@ -23,6 +28,12 @@ const ebGaramond = EB_Garamond({
   style: ["normal", "italic"],
 });
 
+const qwitcherGrypen = Qwitcher_Grypen({
+  variable: "--font-qwitcher-grypen",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Rachel Koh",
   description: "My cozy little corner of the internet",
@@ -36,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${geistMono.variable} ${ebGaramond.variable} antialiased`}
+        className={`${montserrat.variable} ${geistMono.variable} ${ebGaramond.variable} ${qwitcherGrypen.variable} antialiased`}
       >
         <Header />
         <main className="pt-12 pb-12">{children}</main>

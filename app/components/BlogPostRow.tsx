@@ -13,6 +13,15 @@ type BlogPostRowProps = {
   post: BlogPostRowData;
 };
 
+const DEFAULT_POST = {
+  id: -1,
+  created_at: "",
+  title: "[Untitled]",
+  description: "[No description yet.]",
+  view_count: 0,
+  tags: [],
+};
+
 const dateTimeFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   month: "short",
@@ -38,23 +47,30 @@ const formatDate = (value: string) => {
 };
 
 export default function BlogPostRow({ post }: BlogPostRowProps) {
-  const tagsLabel = post.tags.length ? post.tags.join(", ") : "No tags";
+  const { id, title, created_at, description, view_count, tags } = {
+    ...DEFAULT_POST,
+    ...Object.fromEntries(Object.entries(post).filter(([, v]) => v != null)),
+  };
 
   return (
-    <div className="grid grid-cols-subgrid grid-rows-[repeat(3,auto)] col-span-full gap-y-2 pb-6 text-sm text-black">
-      <div className="text-lg font-semibold">
-        <Link className="hover:underline" href={`/${post.id}`}>
-          {post.title ?? "Untitled"}
+    <div className="grid grid-cols-subgrid grid-rows-[repeat(3,auto)] col-span-full text-sm rounded-3xl gap-y-2 p-8 border border-accent-light">
+      <div className="text-2xl font-semibold flex flex-row justify-between items-center">
+        <Link className="hover:underline" href={`/${id}`}>
+          {title}
         </Link>
+        <span className="text-right font-handwritten font-bold text-4xl">
+          {formatDate(created_at)}
+        </span>
       </div>
-      <div className="text-right">{formatDate(post.created_at)}</div>
 
-      <div className="text-black/80">
-        {post.description ?? "No description yet."}
+      <div className="h-fit text-accent-light/80 flex flex-row justify-between">
+        {description}
+        <span className="text-right min-w-fit">{view_count} views</span>
       </div>
-      <div className="text-right">{post.view_count ?? 0} views</div>
 
-      <div className="text-black/70">{tagsLabel}</div>
+      {tags.length > 0 && (
+        <div className="text-accent-light/70">{tags.join(", ")}</div>
+      )}
     </div>
   );
 }
