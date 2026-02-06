@@ -67,7 +67,7 @@ export default function BlogPostRow({ post }: BlogPostRowProps) {
       <div className="text-right text-accent-light/80">{view_count} views</div>
 
       {tags.length > 0 && (
-        <div className="col-span-2 text-accent-light/70">{tags.join(", ")}</div>
+        <div className="col-span-2 text-accent pt-3">{tags.join(", ")}</div>
       )}
     </div>
   );
