@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Montserrat, EB_Garamond } from "next/font/google";
+import { EB_Garamond, Geist_Mono, Montserrat } from "next/font/google";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -34,10 +36,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${geistMono.variable} ${ebGaramond.variable} antialiased min-h-screen flex flex-col`}
+        className={`${montserrat.variable} ${geistMono.variable} ${ebGaramond.variable} antialiased`}
       >
-        <main className="flex-grow">{children}</main>
-        {/* <Footer /> */}
+        <Header />
+        <main className="pt-12 pb-12">{children}</main>
+        <Footer />
       </body>
     </html>
   );
