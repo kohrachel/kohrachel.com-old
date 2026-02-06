@@ -53,25 +53,21 @@ export default function BlogPostRow({ post }: BlogPostRowProps) {
   };
 
   return (
-    <div className="grid grid-cols-[4fr_1fr] grid-rows-[auto_auto_auto] gap-y-2 text-sm rounded-3xl p-8 border border-accent-light">
-      <div className="text-2xl font-semibold bg-red-400">
+    <div className="grid grid-cols-[5fr_1fr] grid-rows-[auto_auto_auto] gap-y-2 text-sm rounded-3xl p-8 border border-accent-light">
+      <div className="text-2xl font-semibold">
         <Link className="hover:underline" href={`/${id}`}>
           {title}
         </Link>
       </div>
-      <div className="text-right font-handwritten font-bold text-4xl bg-blue-400">
+      <div className="text-right font-handwritten font-bold text-4xl">
         {formatDate(created_at)}
       </div>
 
-      <div className="text-accent-light/80 bg-green-400">{description}</div>
-      <div className="text-right text-accent-light/80 bg-yellow-400">
-        {view_count} views
-      </div>
+      <div className="text-accent-light/80">{description}</div>
+      <div className="text-right text-accent-light/80">{view_count} views</div>
 
       {tags.length > 0 && (
-        <div className="col-span-2 text-accent-light/70 bg-purple-400">
-          {tags.join(", ")}
-        </div>
+        <div className="col-span-2 text-accent-light/70">{tags.join(", ")}</div>
       )}
     </div>
   );
