@@ -1,3 +1,4 @@
+import { BackLink } from "@/app/components/BackLink";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
 
@@ -97,6 +98,7 @@ export default async function PostPage({
     <div className="min-h-screen w-screen flex flex-col items-center bg-accent text-black">
       <div className="w-full max-w-3xl px-6 py-12">
         <div className="flex flex-col gap-3">
+          <BackLink />
           <h1 className="text-3xl font-semibold">{post.title ?? "Untitled"}</h1>
           <div className="flex flex-row justify-between">
             <p className="text-sm text-black/70">
