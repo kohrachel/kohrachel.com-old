@@ -46,7 +46,7 @@ export default async function App() {
       {/* TODO: MAIN CONTENT */}
       <div className="h-fit w-screen flex flex-col justify-center items-center align-middle">
         <div
-          className="postTable w-full max-w-4xl px-6 py-10 bg-secondary"
+          className="postTable w-full px-6 py-10 bg-secondary"
           style={{
             display: "grid",
             gridTemplateColumns: "minmax(0, 1fr) auto",
