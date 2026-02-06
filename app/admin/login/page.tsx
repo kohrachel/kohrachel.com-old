@@ -27,12 +27,12 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="w-full max-w-sm flex flex-col gap-4 p-8 rounded-2xl border border-accent-light/20">
-        <h1 className="text-2xl font-semibold text-center">Admin Login</h1>
+      <div className="w-full max-w-md flex flex-col gap-4 p-8 rounded-2xl border border-accent-light/20">
+        <h1 className="text-2xl font-semibold text-center">
+          wait a minute... who are you?
+        </h1>
 
-        {error && (
-          <p className="text-sm text-red-600 text-center">{error}</p>
-        )}
+        {error && <p className="text-sm text-red-600 text-center">{error}</p>}
 
         <button
           onClick={handleGitHubLogin}
