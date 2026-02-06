@@ -1,4 +1,6 @@
 import { BackLink } from "@/app/components/BackLink";
+import { PostContent } from "@/app/components/PostContent";
+import { parseContent } from "@/app/types/content";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
 
@@ -55,7 +57,7 @@ export default async function PostPage({
   const { data: post } = await supabase
     .from("posts")
     .select(
-      "id, created_at, title, description, view_count, posts_tags ( tags ( id, name ) )"
+      "id, created_at, title, description, content, view_count, posts_tags ( tags ( id, name ) )"
     )
     .eq("id", postId)
     .single();
@@ -109,9 +111,7 @@ export default async function PostPage({
               Tags: {tags.join(", ")}
             </p>
           )}
-          <p className="text-base text-accent-light/85">
-            {post.description ?? "No description yet."}
-          </p>
+          <PostContent content={parseContent(post.content)} />
         </div>
       </div>
     </div>
