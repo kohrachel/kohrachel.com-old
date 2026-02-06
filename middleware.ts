@@ -11,7 +11,8 @@ export async function middleware(request: NextRequest) {
   // Protect all /admin routes except /admin/login
   if (
     request.nextUrl.pathname.startsWith("/admin") &&
-    !request.nextUrl.pathname.startsWith("/admin/login")
+    !request.nextUrl.pathname.startsWith("/admin/login") &&
+    !request.nextUrl.pathname.startsWith("/admin/auth/callback")
   ) {
     if (!user) {
       const loginUrl = new URL("/admin/login", request.url);
