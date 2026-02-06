@@ -47,7 +47,7 @@ export function PostEditor({
         return;
       }
 
-      router.push(`/admin/edit/${data.id}`);
+      router.push(`/admin`);
       router.refresh();
     } else {
       const { error } = await supabase
