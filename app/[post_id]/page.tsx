@@ -84,15 +84,11 @@ export default async function PostPage({
     return [];
   });
 
-  const nextCount = (post.view_count ?? 0) + 1;
-  const { data: updatedPost } = await supabase
-    .from("posts")
-    .update({ view_count: nextCount })
-    .eq("id", postId)
-    .select("view_count")
-    .single();
+  const { data: newCount } = await supabase.rpc("increment_view_count", {
+    post_id: postId,
+  });
 
-  const viewCount = updatedPost?.view_count ?? post.view_count ?? 0;
+  const viewCount = newCount ?? post.view_count ?? 0;
 
   return (
     <div className="min-h-screen w-screen flex flex-col items-center bg-accent text-black">
