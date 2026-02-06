@@ -47,10 +47,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${geistMono.variable} ${ebGaramond.variable} ${qwitcherGrypen.variable} antialiased`}
+        className={`${montserrat.variable} ${geistMono.variable} ${ebGaramond.variable} ${qwitcherGrypen.variable} antialiased w-screen`}
       >
         <Header />
-        <main className="pt-12 pb-12">{children}</main>
+        <main className="pt-12 pb-12 w-[90%] lg:w-3/4 mx-auto">{children}</main>
         <Footer />
       </body>
     </html>

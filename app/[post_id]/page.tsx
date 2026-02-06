@@ -91,23 +91,25 @@ export default async function PostPage({
   const viewCount = newCount ?? post.view_count ?? 0;
 
   return (
-    <div className="min-h-screen w-screen flex flex-col items-center bg-accent text-black">
-      <div className="w-full max-w-3xl px-6 py-12">
+    <div className="min-h-screen flex flex-col items-center text-accent-light">
+      <div className="w-full px-6 py-12">
         <div className="flex flex-col gap-3">
           <BackLink />
           <h1 className="text-3xl font-semibold">{post.title ?? "Untitled"}</h1>
           <div className="flex flex-row justify-between">
-            <p className="text-sm text-black/70">
+            <p className="text-sm text-accent-light/70">
               {formatDate(post.created_at)}
             </p>
-            <p className="text-sm text-black/70">
+            <p className="text-sm text-accent-light/70">
               {viewCount !== 1 ? `${viewCount} views` : `${viewCount} view`}
             </p>
           </div>
           {tags.length > 0 && (
-            <p className="text-sm text-black/70">Tags: {tags.join(", ")}</p>
+            <p className="text-sm text-accent-light/70">
+              Tags: {tags.join(", ")}
+            </p>
           )}
-          <p className="text-base text-black/85">
+          <p className="text-base text-accent-light/85">
             {post.description ?? "No description yet."}
           </p>
         </div>

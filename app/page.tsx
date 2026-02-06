@@ -42,10 +42,10 @@ export default async function App() {
 
   const postsWithUpdatedCounts = postsWithTags;
   return (
-    <div className="min-h-screen w-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* TODO: MAIN CONTENT */}
-      <div className="h-fit w-screen flex flex-col justify-center items-center align-middle py-12">
-        <div className="w-[90%] lg:w-3/4 grid grid-cols-subgrid grid-rows-[repeat(3,auto)] col-span-full gap-y-5 pb-6 text-sm text-accent-light">
+      <div className="h-fit w-full flex flex-col justify-center items-center align-middle py-12">
+        <div className="w-full grid grid-cols-subgrid grid-rows-[repeat(3,auto)] col-span-full gap-y-5 pb-6 text-sm text-accent-light">
           {postsWithUpdatedCounts.map((post) => (
             <BlogPostRow key={post.id} post={post} />
           ))}
