@@ -20,7 +20,11 @@ export default {
           dark: "var(--foreground-dark)",
           DEFAULT: "var(--foreground)",
         },
-        accent: "var(--accent)",
+        accent: {
+          light: "var(--accent-light)",
+          DEFAULT: "var(--accent)",
+        },
+        secondary: "var(--secondary)",
       },
       fontFamily: {
         mono: ["var(--font-geist-mono)"],
@@ -29,17 +33,5 @@ export default {
       },
     },
   },
-  plugins: [
-    require("tailwind-typewriter")({
-      wordsets: {
-        character: {
-          words: ["stranger", "human", "_______"],
-          caretColor: "var(--accent)",
-          writeSpeed: 0.1,
-          pauseBetween: 2,
-          repeat: 0,
-        },
-      },
-    }),
-  ],
+  plugins: [],
 } satisfies Config;

@@ -44,12 +44,14 @@ export default async function App() {
   return (
     <div className="min-h-screen w-screen flex flex-col">
       {/* TODO: HEADER */}
-      <div className="h-16 w-screen flex justify-center items-center align-middle bg-yellow-300 sticky top-0 z-10"></div>
+      <div className="h-12 w-screen flex items-center align-middle sticky top-0 z-10 text-xl font-serif font-semibold p-5 bg-background/50 backdrop-blur-sm border-b border-accent-light">
+        rachel koh
+      </div>
 
       {/* TODO: MAIN CONTENT */}
-      <div className="h-fit w-screen flex flex-col justify-center items-center align-middle bg-accent">
+      <div className="h-fit w-screen flex flex-col justify-center items-center align-middle">
         <div
-          className="postTable w-full max-w-4xl px-6 py-10"
+          className="postTable w-full max-w-4xl px-6 py-10 bg-secondary"
           style={{
             display: "grid",
             gridTemplateColumns: "minmax(0, 1fr) auto",
